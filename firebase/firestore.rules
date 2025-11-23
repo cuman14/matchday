@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // TODO: Configure these rules when Firebase is set up
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check user roles
+    function hasRole(role) {
+      return isAuthenticated() && 
+             request.auth.token.roles != null &&
+             role in request.auth.token.roles;
+    }
+    
+    // Teams collection
+    match /teams/{teamId} {
+      // TODO: Managers can create/update/delete teams
+      // allow read: if isAuthenticated();
+      // allow create: if hasRole('MANAGER');
+      // allow update, delete: if hasRole('MANAGER') && resource.data.managerId == request.auth.uid;
+      
+      allow read, write: if false; // Placeholder - deny all for now
+    }
+    
+    // Matches collection
+    match /matches/{matchId} {
+      // TODO: Managers and Coaches can create/update matches
+      // allow read: if isAuthenticated();
+      // allow create, update: if hasRole('MANAGER') || hasRole('COACH');
+      // allow delete: if hasRole('MANAGER');
+      
+      allow read, write: if false; // Placeholder - deny all for now
+    }
+    
+    // Players collection
+    match /players/{playerId} {
+      // TODO: Players can read their own data, Managers can read all
+      // allow read: if isAuthenticated() && (request.auth.uid == playerId || hasRole('MANAGER'));
+      // allow update: if isAuthenticated() && request.auth.uid == playerId;
+      // allow create: if isAuthenticated();
+      
+      allow read, write: if false; // Placeholder - deny all for now
+    }
+  }
+}

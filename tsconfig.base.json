@@ -1,0 +1,35 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "lib": ["ES2022", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@matchday/core": ["libs/core/src/index.ts"],
+      "@matchday/shared/ui": ["libs/shared/ui/src/index.ts"],
+      "@matchday/team/domain": ["libs/contexts/team/domain/src/index.ts"],
+      "@matchday/team/application": ["libs/contexts/team/application/src/index.ts"],
+      "@matchday/team/infrastructure": ["libs/contexts/team/infrastructure/src/index.ts"],
+      "@matchday/team/ui": ["libs/contexts/team/ui/src/index.ts"],
+      "@matchday/match/domain": ["libs/contexts/match/domain/src/index.ts"],
+      "@matchday/match/application": ["libs/contexts/match/application/src/index.ts"],
+      "@matchday/match/infrastructure": ["libs/contexts/match/infrastructure/src/index.ts"],
+      "@matchday/match/ui": ["libs/contexts/match/ui/src/index.ts"],
+      "@matchday/player/domain": ["libs/contexts/player/domain/src/index.ts"],
+      "@matchday/player/application": ["libs/contexts/player/application/src/index.ts"],
+      "@matchday/player/infrastructure": ["libs/contexts/player/infrastructure/src/index.ts"],
+      "@matchday/player/ui": ["libs/contexts/player/ui/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}
