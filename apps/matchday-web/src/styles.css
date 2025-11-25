@@ -1,2 +1,53 @@
-/* You can add global styles to this file, and also import other style files */
 @import 'tailwindcss';
+
+/* stylelint-disable-next-line */
+@theme {
+  --color-primary-vibrant: #0a84ff;
+  --color-primary-alt: #007aff;
+  --color-primary-player: #137fec;
+  --color-primary: #0a84ff;
+
+  --color-bg-light: #f0f4f8;
+  --color-bg-light-alt-1: #f0f2f5;
+  --color-bg-light-alt-2: #f9f9fb;
+  --color-bg-light-alt-3: #f9fafb;
+  --color-bg-light-alt-4: #f5f8f7;
+  --color-bg-light-alt-5: #f6f7f8;
+
+  --color-bg-dark: #0d1117;
+  --color-bg-dark-alt-1: #000000;
+  --color-bg-dark-alt-2: #101922;
+
+  --color-surface-light: #ffffff;
+  --color-surface-light-primary: #f0f7ff;
+
+  --color-surface-dark: #1c1c1e;
+  --color-surface-dark-alt: #161b22;
+
+  --color-text-light-primary: #1c1c1e;
+  --color-text-light-secondary: #637381;
+  --color-text-light-alt: #0d1117;
+  --color-text-dark-primary: #ffffff;
+  --color-text-dark-secondary: #8b949e;
+  --color-text-dark-alt-1: #e1e1e6;
+  --color-text-dark-alt-2: #e6edf3;
+  --color-text-dark-alt-3: #7d8590;
+  --color-border-light: #e0e0e0;
+  --color-border-dark: #30363d;
+
+  --color-input-light: #ffffff;
+  --color-input-dark: #161b22;
+
+  --color-placeholder-light: #aeaeb2;
+  --color-placeholder-dark: #8a8a8e;
+
+  --color-success: #30d158;
+  --color-confirmed: #30d158;
+  --color-warning: #ff9f0a;
+  --color-pending: #ff9f0a;
+  --color-error: #ff453a;
+  --color-error-alt: #ff3b30;
+  --color-rejected: #ff453a;
+  --color-accent: #00e0c7;
+  --color-accent-turquoise: #00e0c7;
+}

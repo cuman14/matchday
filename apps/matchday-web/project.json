@@ -7,49 +7,29 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:application",
+      "executor": "@nx/vite:build",
       "outputs": ["{options.outputPath}"],
       "options": {
         "outputPath": "dist/apps/matchday-web",
-        "index": "apps/matchday-web/src/index.html",
-        "browser": "apps/matchday-web/src/main.ts",
-        "polyfills": ["zone.js"],
-        "tsConfig": "apps/matchday-web/tsconfig.app.json",
-        "assets": [
-          {
-            "glob": "**/*",
-            "input": "apps/matchday-web/public"
-          }
-        ],
-        "styles": ["apps/matchday-web/src/styles.css"]
+        "configFile": "apps/matchday-web/vite.config.mjs"
       },
       "configurations": {
         "production": {
-          "budgets": [
-            {
-              "type": "initial",
-              "maximumWarning": "500kb",
-              "maximumError": "1mb"
-            },
-            {
-              "type": "anyComponentStyle",
-              "maximumWarning": "4kb",
-              "maximumError": "8kb"
-            }
-          ],
-          "outputHashing": "all"
+          "mode": "production"
         },
         "development": {
-          "optimization": false,
-          "extractLicenses": false,
-          "sourceMap": true
+          "mode": "development"
         }
       },
       "defaultConfiguration": "production"
     },
     "serve": {
-      "continuous": true,
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@nx/vite:dev-server",
+      "options": {
+        "buildTarget": "matchday-web:build",
+        "port": 4200,
+        "host": "0.0.0.0"
+      },
       "configurations": {
         "production": {
           "buildTarget": "matchday-web:build:production"
@@ -58,11 +38,7 @@
           "buildTarget": "matchday-web:build:development"
         }
       },
-      "defaultConfiguration": "development",
-      "options": {
-        "host": "0.0.0.0",
-        "port": 4200
-      }
+      "defaultConfiguration": "development"
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",

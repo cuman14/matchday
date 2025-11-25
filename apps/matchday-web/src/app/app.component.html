@@ -1,1 +1,203 @@
-<router-outlet></router-outlet> Otro Testee
+<div class="min-h-screen bg-bg-light dark:bg-bg-dark">
+  <!-- Header -->
+  <header
+    class="bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark"
+  >
+    <div class="container mx-auto px-4 py-6">
+      <h1
+        class="text-3xl font-bold text-text-light-primary dark:text-text-dark-primary"
+      >
+        MatchDay
+      </h1>
+      <p class="text-text-light-secondary dark:text-text-dark-secondary mt-2">
+        Tailwind CSS v4 Configuration Demo
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+    <!-- Color Palette Demo -->
+    <section class="mb-12">
+      <h2
+        class="text-2xl font-semibold text-text-light-primary dark:text-text-dark-primary mb-6"
+      >
+        Custom Theme Colors
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Primary Colors -->
+        <div
+          class="bg-surface-light dark:bg-surface-dark rounded-lg p-6 border border-border-light dark:border-border-dark"
+        >
+          <h3
+            class="text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-4"
+          >
+            Primary Colors
+          </h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded bg-primary-vibrant"></div>
+              <span
+                class="text-text-light-secondary dark:text-text-dark-secondary"
+                >Vibrant</span
+              >
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded bg-primary-alt"></div>
+              <span
+                class="text-text-light-secondary dark:text-text-dark-secondary"
+                >Alternative</span
+              >
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded bg-primary-player"></div>
+              <span
+                class="text-text-light-secondary dark:text-text-dark-secondary"
+                >Player</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Colors -->
+        <div
+          class="bg-surface-light dark:bg-surface-dark rounded-lg p-6 border border-border-light dark:border-border-dark"
+        >
+          <h3
+            class="text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-4"
+          >
+            Status Colors
+          </h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded bg-success"></div>
+              <span
+                class="text-text-light-secondary dark:text-text-dark-secondary"
+                >Success</span
+              >
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded bg-warning"></div>
+              <span
+                class="text-text-light-secondary dark:text-text-dark-secondary"
+                >Warning</span
+              >
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded bg-error"></div>
+              <span
+                class="text-text-light-secondary dark:text-text-dark-secondary"
+                >Error</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Accent Colors -->
+        <div
+          class="bg-surface-light dark:bg-surface-dark rounded-lg p-6 border border-border-light dark:border-border-dark"
+        >
+          <h3
+            class="text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-4"
+          >
+            Accent Colors
+          </h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded bg-accent"></div>
+              <span
+                class="text-text-light-secondary dark:text-text-dark-secondary"
+                >Turquoise</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Components Demo -->
+    <section class="mb-12">
+      <h2
+        class="text-2xl font-semibold text-text-light-primary dark:text-text-dark-primary mb-6"
+      >
+        UI Components
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Buttons -->
+        <div
+          class="bg-surface-light dark:bg-surface-dark rounded-lg p-6 border border-border-light dark:border-border-dark"
+        >
+          <h3
+            class="text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-4"
+          >
+            Buttons
+          </h3>
+          <div class="flex flex-wrap gap-3">
+            <button
+              class="px-4 py-2 bg-primary-vibrant text-white rounded-lg hover:opacity-90 transition-opacity"
+            >
+              Primary
+            </button>
+            <button
+              class="px-4 py-2 bg-success text-white rounded-lg hover:opacity-90 transition-opacity"
+            >
+              Success
+            </button>
+            <button
+              class="px-4 py-2 bg-warning text-white rounded-lg hover:opacity-90 transition-opacity"
+            >
+              Warning
+            </button>
+            <button
+              class="px-4 py-2 bg-error text-white rounded-lg hover:opacity-90 transition-opacity"
+            >
+              Error
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards -->
+        <div
+          class="bg-surface-light dark:bg-surface-dark rounded-lg p-6 border border-border-light dark:border-border-dark"
+        >
+          <h3
+            class="text-lg font-semibold text-text-light-primary dark:text-text-dark-primary mb-4"
+          >
+            Card Example
+          </h3>
+          <div
+            class="bg-surface-light-primary dark:bg-surface-dark-alt rounded-lg p-4"
+          >
+            <h4
+              class="font-semibold text-text-light-primary dark:text-text-dark-primary mb-2"
+            >
+              Card Title
+            </h4>
+            <p
+              class="text-text-light-secondary dark:text-text-dark-secondary text-sm"
+            >
+              This is a card component using custom theme colors and Tailwind
+              utilities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Router Outlet -->
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer
+    class="bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark mt-12"
+  >
+    <div class="container mx-auto px-4 py-6 text-center">
+      <p class="text-text-light-secondary dark:text-text-dark-secondary">
+        Built with Angular + Tailwind CSS v4
+      </p>
+    </div>
+  </footer>
+</div>
