@@ -7,49 +7,29 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:application",
+      "executor": "@nx/vite:build",
       "outputs": ["{options.outputPath}"],
       "options": {
         "outputPath": "dist/apps/matchday-mobile",
-        "index": "apps/matchday-mobile/src/index.html",
-        "browser": "apps/matchday-mobile/src/main.ts",
-        "polyfills": ["zone.js"],
-        "tsConfig": "apps/matchday-mobile/tsconfig.app.json",
-        "assets": [
-          {
-            "glob": "**/*",
-            "input": "apps/matchday-mobile/public"
-          }
-        ],
-        "styles": ["apps/matchday-mobile/src/styles.scss"]
+        "configFile": "apps/matchday-mobile/vite.config.ts"
       },
       "configurations": {
         "production": {
-          "budgets": [
-            {
-              "type": "initial",
-              "maximumWarning": "500kb",
-              "maximumError": "1mb"
-            },
-            {
-              "type": "anyComponentStyle",
-              "maximumWarning": "4kb",
-              "maximumError": "8kb"
-            }
-          ],
-          "outputHashing": "all"
+          "mode": "production"
         },
         "development": {
-          "optimization": false,
-          "extractLicenses": false,
-          "sourceMap": true
+          "mode": "development"
         }
       },
       "defaultConfiguration": "production"
     },
     "serve": {
-      "continuous": true,
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@nx/vite:dev-server",
+      "options": {
+        "buildTarget": "matchday-mobile:build",
+        "port": 4300,
+        "host": "0.0.0.0"
+      },
       "configurations": {
         "production": {
           "buildTarget": "matchday-mobile:build:production"

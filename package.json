@@ -9,12 +9,14 @@
     "build:mobile": "nx build matchday-mobile",
     "test": "nx run-many --target=test --all",
     "lint": "nx run-many --target=lint --all",
-    "cap:sync": "npx cap sync",
-    "cap:ios": "npx cap open ios",
-    "cap:android": "npx cap open android",
+    "cap:sync": "cd apps/matchday-mobile && npx cap sync",
+    "cap:ios": "cd apps/matchday-mobile && npx cap open ios",
+    "cap:android": "cd apps/matchday-mobile && npx cap open android",
     "android:emulator": "cd apps/matchday-mobile && emulator -avd Medium_Phone_API_36.1",
     "android:list": "emulator -list-avds",
-    "android:install": "cd apps/matchday-mobile/android && gradlew installDebug"
+    "android:install": "cd apps/matchday-mobile/android && gradlew installDebug",
+    "android:run": "cd apps/matchday-mobile/android && gradlew installDebug && adb shell am start -n com.matchday.mobile/.MainActivity",
+    "dev:android": "npm run mobile"
   },
   "private": true,
   "dependencies": {

@@ -1,0 +1,24 @@
+<!-- 
+  This component is just a placeholder.
+  Capacitor will automatically load the matchday-web app content.
+  The web app is served from the URL configured in capacitor.config.ts
+-->
+<div class="loading-container">
+  <div class="loading-content">
+    @if (isNative()) {
+    <div class="spinner"></div>
+    <p>Cargando MatchDay...</p>
+    } @else {
+    <div class="browser-message">
+      <h2 class="text-2xl font-bold mb-4">Modo Navegador Detectado</h2>
+      <p class="mb-6 max-w-md mx-auto">
+        Esta es la "Shell" móvil. El contenido de la app web solo se carga
+        automáticamente en dispositivos nativos (Android/iOS) vía Capacitor.
+      </p>
+      <a href="http://localhost:4200" class="btn-primary">
+        Ir a MatchDay Web (localhost:4200)
+      </a>
+    </div>
+    }
+  </div>
+</div>
