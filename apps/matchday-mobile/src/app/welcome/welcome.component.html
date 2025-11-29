@@ -1,0 +1,40 @@
+<div
+  class="gradient-background min-h-screen flex flex-col items-center justify-between p-8 text-white"
+>
+  <!-- Top spacer -->
+  <div class="flex-grow"></div>
+
+  <!-- Logo and branding -->
+  <div class="flex flex-col items-center text-center w-full">
+    <app-logo class="mb-6"></app-logo>
+
+    <h1 class="text-5xl font-bold tracking-tight">
+      Match<span class="font-light">Day</span>
+    </h1>
+
+    <p class="mt-3 text-lg text-slate-300">Tu victoria, simplificada</p>
+  </div>
+
+  <!-- Bottom spacer -->
+  <div class="flex-grow"></div>
+
+  <!-- Call to action -->
+  <div class="w-full max-w-sm">
+    <button
+      appButton
+      variant="primary"
+      size="lg"
+      [fullWidth]="true"
+      (click)="onStart()"
+    >
+      Empezar
+    </button>
+
+    <a
+      class="block text-center mt-6 text-slate-400 hover:text-white transition-colors duration-300 cursor-pointer"
+      (click)="onLogin()"
+    >
+      ¿Ya tienes cuenta? <span class="font-semibold">Inicia sesión</span>
+    </a>
+  </div>
+</div>

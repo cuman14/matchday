@@ -1,1 +1,116 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+@theme {
+  /* Primary Colors */
+  --color-primary-vibrant: #0a84ff;
+
+  /* Primary Alternative (#007AFF) */
+  --color-primary-alt: #007aff;
+
+  /* Primary Player Dashboard (#137fec) */
+  --color-primary-player: #137fec;
+
+  /* Default primary maps to vibrant */
+  --color-primary: #0a84ff;
+
+  /* ============================================
+     BACKGROUND COLORS
+     ============================================ */
+
+  /* Light Mode Backgrounds */
+  --color-bg-light: #f0f4f8;
+  --color-bg-light-alt-1: #f0f2f5;
+  --color-bg-light-alt-2: #f9f9fb;
+  --color-bg-light-alt-3: #f9fafb;
+  --color-bg-light-alt-4: #f5f8f7;
+  --color-bg-light-alt-5: #f6f7f8;
+
+  /* Dark Mode Backgrounds */
+  --color-bg-dark: #0d1117;
+  --color-bg-dark-alt-1: #000000;
+  --color-bg-dark-alt-2: #101922;
+
+  /* ============================================
+     SURFACE COLORS (Cards/Panels)
+     ============================================ */
+
+  /* Light Mode Surfaces */
+  --color-surface-light: #ffffff;
+  --color-surface-light-primary: #f0f7ff;
+
+  /* Dark Mode Surfaces */
+  --color-surface-dark: #1c1c1e;
+  --color-surface-dark-alt: #161b22;
+
+  /* Text Colors */
+  --color-text-light-primary: #1c1c1e;
+  --color-text-light-secondary: #637381;
+  --color-text-light-alt: #0d1117;
+
+  /* Dark Mode Text */
+  --color-text-dark-primary: #ffffff;
+  --color-text-dark-secondary: #8b949e;
+  --color-text-dark-alt-1: #e1e1e6;
+  --color-text-dark-alt-2: #e6edf3;
+  --color-text-dark-alt-3: #7d8590;
+
+  /* ============================================
+     BORDER COLORS
+     ============================================ */
+
+  /* Light Mode Borders */
+  --color-border-light: #e0e0e0;
+
+  /* Dark Mode Borders */
+  --color-border-dark: #30363d;
+
+  /* ============================================
+     INPUT COLORS
+     ============================================ */
+
+  /* Light Mode Inputs */
+  --color-input-light: #ffffff;
+
+  /* Dark Mode Inputs */
+  --color-input-dark: #161b22;
+
+  /* ============================================
+     PLACEHOLDER COLORS
+     ============================================ */
+
+  /* Light Mode Placeholders */
+  --color-placeholder-light: #aeaeb2;
+
+  /* Dark Mode Placeholders */
+  --color-placeholder-dark: #8a8a8e;
+
+  /* ============================================
+     STATUS/ACCENT COLORS
+     ============================================ */
+
+  /* Success/Confirmed (Green) */
+  --color-success: #30d158;
+  --color-confirmed: #30d158;
+
+  /* Warning/Pending (Amber) */
+  --color-warning: #ff9f0a;
+  --color-pending: #ff9f0a;
+
+  /* Error/Rejected (Red) */
+  --color-error: #ff453a;
+  --color-error-alt: #ff3b30;
+  --color-rejected: #ff453a;
+
+  /* Special Accent (Turquoise) */
+  --color-accent: #00e0c7;
+  --color-accent-turquoise: #00e0c7;
+
+  /* Font Families */
+  --font-display: 'Poppins', sans-serif;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+}

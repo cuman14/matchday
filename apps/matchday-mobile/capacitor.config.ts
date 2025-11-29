@@ -3,9 +3,11 @@ import type { CapacitorConfig } from '@capacitor/cli';
 const config: CapacitorConfig = {
   appId: 'io.matchday.app',
   appName: 'MatchDay',
-  webDir: '../../dist/apps/matchday-web/browser',
+  // Point to matchday-mobile build output
+  webDir: '../../dist/apps/matchday-mobile',
   server: {
-    url: 'http://192.168.1.65:4200',
+    // Development server - points to matchday-mobile dev server
+    url: 'http://10.0.2.2:4300',
     cleartext: true,
   },
 };
