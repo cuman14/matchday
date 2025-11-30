@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ButtonComponent } from '@matchday/shared/ui/button';
+import { ButtonComponent } from '@matchday/ui';
 
 @Component({
   selector: 'app-root',

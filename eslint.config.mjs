@@ -39,4 +39,26 @@ export default [
     // Override or add rules here
     rules: {},
   },
+
+  {
+    files: ['libs/shared/ui/**/*.ts'],
+    rules: {
+      '@angular-eslint/component-selector': [
+        'error',
+        {
+          type: 'element',
+          prefix: 'ui',
+          style: 'kebab-case',
+        },
+      ],
+      '@angular-eslint/directive-selector': [
+        'error',
+        {
+          type: 'attribute',
+          prefix: 'ui',
+          style: 'camelCase',
+        },
+      ],
+    },
+  },
 ];

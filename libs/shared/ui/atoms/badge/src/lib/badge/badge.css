@@ -1,0 +1,19 @@
+@layer components {
+  .ui-badge {
+    @apply flex items-center justify-center rounded-full text-xs font-medium;
+    @apply h-8 w-8;
+  }
+
+  .ui-badge-neutral {
+    @apply bg-bg-light-alt-1 text-text-light-secondary;
+    @apply dark:bg-surface-dark dark:text-text-dark-secondary;
+  }
+
+  .ui-badge-primary {
+    @apply bg-primary text-text-dark-primary;
+  }
+
+  .ui-badge-overlap {
+    @apply ring-2 ring-surface-light dark:ring-surface-dark-alt;
+  }
+}

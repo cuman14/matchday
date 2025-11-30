@@ -1,0 +1,40 @@
+@layer components {
+  .ui-progress {
+    @apply w-full h-2 rounded-full overflow-hidden;
+    @apply appearance-none;
+  }
+
+  /* WebKit (Chrome, Safari) */
+  .ui-progress::-webkit-progress-bar {
+    @apply bg-bg-light-alt-1 dark:bg-border-dark rounded-full;
+  }
+
+  .ui-progress-primary::-webkit-progress-value {
+    @apply bg-primary rounded-full transition-all duration-500;
+  }
+
+  .ui-progress-success::-webkit-progress-value {
+    @apply bg-green-500 rounded-full transition-all duration-500;
+  }
+
+  .ui-progress-warning::-webkit-progress-value {
+    @apply bg-yellow-500 rounded-full transition-all duration-500;
+  }
+
+  /* Firefox */
+  .ui-progress::-moz-progress-bar {
+    @apply rounded-full transition-all duration-500;
+  }
+
+  .ui-progress-primary::-moz-progress-bar {
+    @apply bg-primary;
+  }
+
+  .ui-progress-success::-moz-progress-bar {
+    @apply bg-green-500;
+  }
+
+  .ui-progress-warning::-moz-progress-bar {
+    @apply bg-yellow-500;
+  }
+}

@@ -1,5 +1,13 @@
-// TODO: Configure Firebase when backend is ready
-// This is a placeholder configuration for future Firebase integration
+/**
+ * Firebase Configuration
+ * This file initializes Firebase services using environment-specific configuration
+ */
+import { FirebaseApp, initializeApp } from 'firebase/app';
+import { Auth, getAuth } from 'firebase/auth';
+import { Firestore, getFirestore } from 'firebase/firestore';
+import { Functions, getFunctions } from 'firebase/functions';
+import { FirebaseStorage, getStorage } from 'firebase/storage';
+import { environment } from '../../../../../apps/matchday-web/src/environments/environment';
 
 export interface FirebaseConfig {
   apiKey: string;
@@ -11,26 +19,14 @@ export interface FirebaseConfig {
   measurementId?: string;
 }
 
-// TODO: Replace with actual Firebase credentials
-export const firebaseConfig: FirebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT_ID.appspot.com',
-  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-  appId: 'YOUR_APP_ID',
-  measurementId: 'YOUR_MEASUREMENT_ID',
-};
+// Initialize Firebase with environment configuration
+export const firebaseConfig: FirebaseConfig = environment.firebase;
 
-// TODO: Initialize Firebase SDK
-// import { initializeApp } from 'firebase/app';
-// import { getAuth } from 'firebase/auth';
-// import { getFirestore } from 'firebase/firestore';
-// import { getStorage } from 'firebase/storage';
-// import { getFunctions } from 'firebase/functions';
-//
-// export const app = initializeApp(firebaseConfig);
-// export const auth = getAuth(app);
-// export const db = getFirestore(app);
-// export const storage = getStorage(app);
-// export const functions = getFunctions(app);
+// Initialize Firebase App
+export const app: FirebaseApp = initializeApp(firebaseConfig);
+
+// Initialize Firebase Services
+export const auth: Auth = getAuth(app);
+export const db: Firestore = getFirestore(app);
+export const storage: FirebaseStorage = getStorage(app);
+export const functions: Functions = getFunctions(app);
