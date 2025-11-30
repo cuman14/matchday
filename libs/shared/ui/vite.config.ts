@@ -1,13 +1,11 @@
 /// <reference types="vitest" />
-import { defineConfig } from 'vite';
 import angular from '@analogjs/vite-plugin-angular';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
+import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'vite';
 
 export default defineConfig(({ mode }) => ({
-  plugins: [
-    angular(),
-    nxViteTsPaths(),
-  ],
+  plugins: [angular(), tailwindcss(), nxViteTsPaths()],
   test: {
     globals: true,
     environment: 'jsdom',
