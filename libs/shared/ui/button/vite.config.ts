@@ -11,4 +11,7 @@ export default defineConfig({
     include: ['src/**/*.spec.ts'],
     reporters: ['default'],
   },
+  css: {
+    transformer: 'lightningcss',
+  },
 });

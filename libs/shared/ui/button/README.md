@@ -1,70 +1,82 @@
-# Button Directive
+# Button Library
 
-A flexible, accessible button directive for Angular with Tailwind CSS.
+A flexible, accessible button library for Angular with Tailwind CSS.
 
 ## Installation
 
 ```typescript
-import { ButtonDirective } from '@matchday/shared/ui/button';
+import { ButtonComponent, ButtonDirective } from '@matchday/shared/ui/button';
+```
+
+## Styles Configuration
+
+To use the styles, you need to import the CSS file in your global styles (e.g., `styles.css`):
+
+```css
+@import '@matchday/shared/ui/button/src/lib/button.directive.css';
 ```
 
 ## Usage
 
-### Basic Usage
+You can use either the `ButtonComponent` (recommended) or the `ButtonDirective`.
+
+### Using ButtonComponent
 
 ```html
-<button appButton>Click me</button>
+<app-button variant="primary" size="lg">Click me</app-button>
+```
+
+### Using ButtonDirective
+
+```html
+<button appButton variant="primary" size="lg">Click me</button>
 ```
 
 ### Variants
 
 ```html
 <!-- Primary (default) -->
-<button appButton variant="primary">Primary</button>
+<app-button variant="primary">Primary</app-button>
 
 <!-- Secondary -->
-<button appButton variant="secondary">Secondary</button>
+<app-button variant="secondary">Secondary</app-button>
 
 <!-- Outline -->
-<button appButton variant="outline">Outline</button>
+<app-button variant="outline">Outline</app-button>
 
 <!-- Ghost -->
-<button appButton variant="ghost">Ghost</button>
+<app-button variant="ghost">Ghost</app-button>
 ```
 
 ### Sizes
 
 ```html
 <!-- Small -->
-<button appButton size="sm">Small</button>
+<app-button size="sm">Small</app-button>
 
 <!-- Medium (default) -->
-<button appButton size="md">Medium</button>
+<app-button size="md">Medium</app-button>
 
 <!-- Large -->
-<button appButton size="lg">Large</button>
+<app-button size="lg">Large</app-button>
 ```
 
 ### States
 
 ```html
 <!-- Loading -->
-<button appButton [loading]="isLoading">Loading...</button>
+<app-button [loading]="isLoading">Loading...</app-button>
 
 <!-- Disabled -->
-<button appButton [disabled]="true">Disabled</button>
+<app-button [disabled]="true">Disabled</app-button>
 
 <!-- Full Width -->
-<button appButton [fullWidth]="true">Full Width</button>
+<app-button [fullWidth]="true">Full Width</app-button>
 ```
 
-### Complete Example
+### With Links (Directive only)
 
-```html
-<button appButton variant="primary" size="lg" [fullWidth]="true" [loading]="isSubmitting" type="submit">Empezar</button>
-```
-
-### With Links
+For links, use the directive:
 
 ```html
 <a appButton variant="primary" href="/home" role="button"> Go Home </a>
@@ -98,5 +110,5 @@ import { ButtonDirective } from '@matchday/shared/ui/button';
 - ⚡ Loading and disabled states
 - ♿ Full accessibility support
 - 🌙 Dark mode support
-- ✅ 20+ comprehensive tests
+- ✅ Comprehensive tests
 - 🎯 Works with `<button>` and `<a>`
