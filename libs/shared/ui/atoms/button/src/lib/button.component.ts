@@ -2,7 +2,7 @@ import { Component, input, ViewEncapsulation } from '@angular/core';
 import { ButtonDirective, ButtonSize, ButtonVariant } from './button.directive';
 
 @Component({
-  selector: 'app-button',
+  selector: 'ui-button',
   standalone: true,
   imports: [ButtonDirective],
   template: `

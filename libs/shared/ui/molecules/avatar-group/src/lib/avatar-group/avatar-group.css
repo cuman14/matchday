@@ -1,0 +1,9 @@
+@layer components {
+  .ui-avatar-group {
+    @apply flex items-center -space-x-2;
+  }
+
+  .ui-avatar-group > * {
+    @apply ring-2 ring-surface-light dark:ring-surface-dark-alt rounded-full;
+  }
+}
