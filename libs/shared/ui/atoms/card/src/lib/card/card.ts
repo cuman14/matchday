@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
   template: '<ng-content />',
   styleUrl: './card.css',
   host: {
-    class: 'ui-card'
-  }
+    class: 'ui-card',
+  },
 })
 export class CardComponent {}

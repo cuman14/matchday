@@ -24,30 +24,9 @@
         "libs/contexts/*/infrastructure/src/index.ts"
       ],
       "@matchday/*/ui": ["libs/contexts/*/ui/src/index.ts"],
-      "@matchday/shared/ui/atoms/card": [
-        "libs/shared/ui/atoms/card/src/index.ts"
-      ],
-      "@matchday/shared/ui/atoms/avatar": [
-        "libs/shared/ui/atoms/avatar/src/index.ts"
-      ],
-      "@matchday/shared/ui/atoms/badge": [
-        "libs/shared/ui/atoms/badge/src/index.ts"
-      ],
-      "@matchday/shared/ui/atoms/progress": [
-        "libs/shared/ui/atoms/progress/src/index.ts"
-      ],
-      "@matchday/shared/ui/atoms/icon": [
-        "libs/shared/ui/atoms/icon/src/index.ts"
-      ],
-      "@matchday/shared/ui/atoms/section-title": [
-        "libs/shared/ui/atoms/section-title/src/index.ts"
-      ],
-      "@matchday/shared/ui/atoms/button": [
-        "libs/shared/ui/atoms/button/src/index.ts"
-      ],
-      "@matchday/shared/ui/molecules/avatar-group": [
-        "libs/shared/ui/molecules/avatar-group/src/index.ts"
-      ]
+      "@matchday/shared/ui": ["libs/shared/ui/src/index.ts"],
+      "@matchday/team/feature": ["libs/contexts/team/feature/index.ts"],
+      "@matchday/ui/atoms/*": ["libs/shared/ui/atoms/*/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
