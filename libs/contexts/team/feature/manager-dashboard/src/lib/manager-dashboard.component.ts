@@ -29,7 +29,7 @@ import {
 })
 export class ManagerDashboardComponent {
   // Mock data - TODO: Replace with real data from services
-  teamName = signal('Team Name F.C.');
+  teamName = signal('Team Name 2 F.C.');
   teamLogo = signal(
     'https://lh3.googleusercontent.com/aida-public/AB6AXuAFCVoVTUPyg41ROf6SpicktfufEPwE_dCBlMWpFNEalp42RafnbTTOZw0_M3DTb8juASK65L7xU5QaLhMTO6VFYVu7JkOxKJ4VhCPDgG2kKlbYnKlWGPk7FBbzWxOV7ARHmMfVpecTcMjkiBajUulsDZekPAkMK6A9f1KeVa9fZadosdB3aV2UA6KDxhtxepXtyBGuoqOydM_4DFqZzbT0udEHEiigA38N0qngs-xvK2gjx9DFHxuNDmK9IAPJMechrz-OFRCF5ATF'
   );

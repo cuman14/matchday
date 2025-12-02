@@ -1,0 +1,13 @@
+{
+  "ngPackage": {
+    "lib": {
+      "entryFile": "src/index.ts",
+      "styleIncludePaths": [
+        "src/lib"
+      ]
+    },
+    "assets": [
+      "src/lib/**/*.css"
+    ]
+  }
+}

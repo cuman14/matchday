@@ -6,4 +6,8 @@ export const appRoutes: Route[] = [
     loadComponent: () =>
       import('@matchday/team/feature').then((m) => m.ManagerDashboardComponent),
   },
+  {
+    path: '**',
+    redirectTo: 'team/manager-dashboard',
+  },
 ];

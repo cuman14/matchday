@@ -3,11 +3,21 @@
     @apply rounded-full object-cover;
   }
 
-  .ui-avatar-xs { @apply w-6 h-6; }
-  .ui-avatar-sm { @apply w-8 h-8; }
-  .ui-avatar-md { @apply w-12 h-12; }
-  .ui-avatar-lg { @apply w-16 h-16; }
-  .ui-avatar-xl { @apply w-20 h-20; }
+  .ui-avatar-xs {
+    @apply w-6 h-6;
+  }
+  .ui-avatar-sm {
+    @apply w-8 h-8;
+  }
+  .ui-avatar-md {
+    @apply w-12 h-12;
+  }
+  .ui-avatar-lg {
+    @apply w-16 h-16;
+  }
+  .ui-avatar-xl {
+    @apply w-20 h-20;
+  }
 
   .ui-avatar-bordered {
     @apply ring-2 ring-surface-light dark:ring-surface-dark-alt;

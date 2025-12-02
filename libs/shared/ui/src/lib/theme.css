@@ -24,6 +24,9 @@
   --color-surface-dark: #1c1c1e;
   --color-surface-dark-alt: #161b22;
 
+  --color-card-light: var(--color-surface-light);
+  --color-card-dark: var(--color-surface-dark);
+
   --color-text-light-primary: #1c1c1e;
   --color-text-light-secondary: #637381;
   --color-text-light-alt: #0d1117;
@@ -50,6 +53,15 @@
   --color-rejected: #ff453a;
   --color-accent: #00e0c7;
   --color-accent-turquoise: #00e0c7;
+  --background-light: #f0f2f5;
+  --background-dark: #0d1117;
+  /* Font families */
+  --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 @import './styles-component.css';
+
+body {
+  background-color: #f0f2f5;
+}

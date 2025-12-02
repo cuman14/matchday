@@ -4,7 +4,7 @@
     "rootDir": ".",
     "sourceMap": true,
     "declaration": false,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "importHelpers": true,
@@ -25,7 +25,9 @@
       ],
       "@matchday/*/ui": ["libs/contexts/*/ui/src/index.ts"],
       "@matchday/shared/ui": ["libs/shared/ui/src/index.ts"],
-      "@matchday/team/feature": ["libs/contexts/team/feature/index.ts"],
+      "@matchday/team/feature": [
+        "libs/contexts/team/feature/manager-dashboard/src/index.ts"
+      ],
       "@matchday/ui/atoms/*": ["libs/shared/ui/atoms/*/src/index.ts"]
     }
   },

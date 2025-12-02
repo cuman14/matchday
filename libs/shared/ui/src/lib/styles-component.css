@@ -1,1 +1,7 @@
 @import '../../atoms/button/src/lib/button.component.css';
+@import '../../atoms/avatar/src/lib/avatar/avatar.css';
+@import '../../atoms/progress/src/lib/progress/progress.css';
+@import '../../atoms/section-title/src/lib/section-title/section-title.css';
+@import '../../atoms/icon/src/lib/icon/icon.css';
+@import '../../molecules/avatar-group/src/lib/avatar-group/avatar-group.css';
+@import '../../atoms/card/src/lib/card/card.css';
