@@ -14,4 +14,5 @@ export const environment = {
     messagingSenderId: 'YOUR_PROD_MESSAGING_SENDER_ID',
     appId: 'YOUR_PROD_APP_ID',
   },
+  webUrl: 'https://matchday-prod.web.app',
 };

@@ -8,6 +8,7 @@ import {
   ProgressComponent,
   SectionTitleDirective,
 } from '@matchday/shared/ui';
+import { ButtonComponent } from '@matchday/ui/atoms/button';
 @Component({
   selector: 'app-manager-dashboard',
   standalone: true,
@@ -19,6 +20,7 @@ import {
     ProgressComponent,
     SectionTitleDirective,
     IconComponent,
+    ButtonComponent,
   ],
   templateUrl: './manager-dashboard.component.html',
   styleUrl: './manager-dashboard.component.css',

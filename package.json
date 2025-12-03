@@ -16,7 +16,10 @@
     "android:list": "emulator -list-avds",
     "android:install": "cd apps/matchday-mobile/android && gradlew installDebug",
     "android:run": "cd apps/matchday-mobile/android && gradlew installDebug && adb shell am start -n com.matchday.mobile/.MainActivity",
-    "dev:android": "npm run mobile"
+    "dev:android": "npm run mobile",
+    "deploy:web": "firebase deploy --only hosting",
+    "build:android:apk": "cd apps/matchday-mobile/android && gradlew assembleDebug",
+    "build:android:bundle": "cd apps/matchday-mobile/android && gradlew bundleRelease"
   },
   "private": true,
   "dependencies": {
