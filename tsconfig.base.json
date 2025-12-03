@@ -23,7 +23,7 @@
       "@matchday/*/infrastructure": [
         "libs/contexts/*/infrastructure/src/index.ts"
       ],
-      "@matchday/*/ui": ["libs/contexts/*/ui/src/index.ts"],
+      "@matchday/contexts/*/ui": ["libs/contexts/*/ui/src/index.ts"],
       "@matchday/shared/ui": ["libs/shared/ui/src/index.ts"],
       "@matchday/team/feature": [
         "libs/contexts/team/feature/manager-dashboard/src/index.ts"

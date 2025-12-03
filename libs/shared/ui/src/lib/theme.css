@@ -53,8 +53,8 @@
   --color-rejected: #ff453a;
   --color-accent: #00e0c7;
   --color-accent-turquoise: #00e0c7;
-  --background-light: #f0f2f5;
-  --background-dark: #0d1117;
+  --color-background-light: #f0f2f5;
+  --color-background-dark: #0d1117;
   /* Font families */
   --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -63,5 +63,5 @@
 @import './styles-component.css';
 
 body {
-  background-color: #f0f2f5;
+  @apply max-w-3xl bg-background-light mx-auto;
 }

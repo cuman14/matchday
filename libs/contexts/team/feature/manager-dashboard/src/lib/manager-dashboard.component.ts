@@ -3,13 +3,11 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   AvatarComponent,
   AvatarGroupComponent,
-  ButtonComponent,
   CardComponent,
   IconComponent,
   ProgressComponent,
   SectionTitleDirective,
 } from '@matchday/shared/ui';
-
 @Component({
   selector: 'app-manager-dashboard',
   standalone: true,
@@ -18,7 +16,6 @@ import {
     CardComponent,
     AvatarComponent,
     AvatarGroupComponent,
-    ButtonComponent,
     ProgressComponent,
     SectionTitleDirective,
     IconComponent,

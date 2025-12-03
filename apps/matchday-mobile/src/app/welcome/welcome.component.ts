@@ -1,10 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Capacitor } from '@capacitor/core';
-import { ButtonDirective } from '@matchday/shared/ui/button';
 import { OverlayService } from '@matchday/shared/ui/overlay';
+import { ButtonDirective } from '@matchday/ui/atoms/button';
 import { LogoComponent } from './logo.component';
-
 @Component({
   selector: 'app-welcome',
   standalone: true,
