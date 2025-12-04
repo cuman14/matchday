@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Progress } from './progress';
+import { ProgressComponent } from './progress.component';
 
-describe('Progress', () => {
-  let component: Progress;
-  let fixture: ComponentFixture<Progress>;
+describe('ProgressComponent', () => {
+  let component: ProgressComponent;
+  let fixture: ComponentFixture<ProgressComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Progress],
+      imports: [ProgressComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Progress);
+    fixture = TestBed.createComponent(ProgressComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -1,1 +1,1 @@
-export * from './lib/progress/progress';
+export * from './lib/progress/progress.component';

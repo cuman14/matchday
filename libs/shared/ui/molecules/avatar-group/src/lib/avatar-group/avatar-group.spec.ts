@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AvatarGroup } from './avatar-group';
+import { AvatarGroupComponent } from './avatar-group.component';
 
-describe('AvatarGroup', () => {
-  let component: AvatarGroup;
-  let fixture: ComponentFixture<AvatarGroup>;
+describe('AvatarGroupComponent', () => {
+  let component: AvatarGroupComponent;
+  let fixture: ComponentFixture<AvatarGroupComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AvatarGroup],
+      imports: [AvatarGroupComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AvatarGroup);
+    fixture = TestBed.createComponent(AvatarGroupComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

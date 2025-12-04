@@ -16,7 +16,10 @@
     "android:list": "emulator -list-avds",
     "android:install": "cd apps/matchday-mobile/android && gradlew installDebug",
     "android:run": "cd apps/matchday-mobile/android && gradlew installDebug && adb shell am start -n com.matchday.mobile/.MainActivity",
-    "dev:android": "npm run mobile"
+    "dev:android": "npm run mobile",
+    "deploy:web": "firebase deploy --only hosting",
+    "build:android:apk": "cd apps/matchday-mobile/android && gradlew assembleDebug",
+    "build:android:bundle": "cd apps/matchday-mobile/android && gradlew bundleRelease"
   },
   "private": true,
   "dependencies": {
@@ -27,6 +30,7 @@
     "@angular/platform-browser": "~20.3.0",
     "@angular/platform-browser-dynamic": "~20.3.0",
     "@angular/router": "~20.3.0",
+    "@tabler/icons-sprite": "^3.35.0",
     "firebase": "^12.6.0",
     "rxjs": "^7.8.2",
     "zone.js": "~0.14.10"
@@ -78,6 +82,7 @@
     "tslib": "^2.3.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.40.0",
+    "vite-plugin-static-copy": "^3.1.4",
     "vitest": "^4.0.13"
   }
 }

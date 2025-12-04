@@ -1,1 +1,1 @@
-export * from './lib/avatar-group/avatar-group';
+export * from './lib/avatar-group/avatar-group.component';

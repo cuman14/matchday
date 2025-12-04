@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Capacitor } from '@capacitor/core';
-import { ButtonDirective } from '@matchday/shared/ui/button';
 import { OverlayService } from '@matchday/shared/ui/overlay';
+import { ButtonDirective } from '@matchday/ui/atoms/button';
+import { environment } from '../../environments/environment';
 import { LogoComponent } from './logo.component';
 
 @Component({
@@ -30,9 +31,7 @@ export class WelcomeComponent {
     }
 
     // Navigate to matchday-web content
-    // In development, we redirect to the web app port
-    const webAppUrl = 'http://10.0.2.2:4200';
-    window.location.href = webAppUrl;
+    window.location.href = environment.webUrl;
   }
 
   onLogin(): void {
@@ -43,7 +42,6 @@ export class WelcomeComponent {
     this.overlayService.hide();
 
     // Navigate to matchday-web content
-    const webAppUrl = 'http://10.0.2.2:4200';
-    window.location.href = webAppUrl;
+    window.location.href = environment.webUrl;
   }
 }

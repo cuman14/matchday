@@ -1,1 +1,1 @@
-export * from './lib/icon/icon';
+export * from './lib/icon/icon.component';

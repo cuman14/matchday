@@ -15,10 +15,22 @@
       },
       "configurations": {
         "production": {
-          "mode": "production"
+          "mode": "production",
+          "fileReplacements": [
+            {
+              "replace": "apps/matchday-mobile/src/environments/environment.ts",
+              "with": "apps/matchday-mobile/src/environments/environment.prod.ts"
+            }
+          ]
         },
         "development": {
-          "mode": "development"
+          "mode": "development",
+          "fileReplacements": [
+            {
+              "replace": "apps/matchday-mobile/src/environments/environment.ts",
+              "with": "apps/matchday-mobile/src/environments/environment.dev.ts"
+            }
+          ]
         }
       },
       "defaultConfiguration": "production"

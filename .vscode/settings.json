@@ -1,0 +1,26 @@
+{
+  "angular.enable-strict-mode-prompt": false,
+  "tailwindCSS.experimental.configFile": "libs/shared/ui/src/lib/theme.css",
+  "tailwindCSS.includeLanguages": {
+    "html": "html",
+    "css": "css",
+    "typescript": "typescript"
+  },
+  "tailwindCSS.files.exclude": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/.hg/**",
+    "**/.svn/**"
+  ],
+  "tailwindCSS.experimental.classRegex": [
+    ["class:\\s*['\"`]([^'\"`]*)['\"`]", "([a-zA-Z0-9\\-:]+)"],
+    ["className:\\s*['\"`]([^'\"`]*)['\"`]", "([a-zA-Z0-9\\-:]+)"],
+    ["class=['\"]([^'\"]*)['\"]", "([a-zA-Z0-9\\-:]+)"]
+  ],
+  "css.validate": false,
+  "css.customData": [".vscode/css_custom_data.json"],
+  "tailwindCSS.validate": true,
+  "editor.quickSuggestions": {
+    "strings": true
+  }
+}

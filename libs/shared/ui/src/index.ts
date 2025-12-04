@@ -1,6 +1,5 @@
 import './lib/theme.css';
 
-export * from '../atoms/button/src/index';
 export * from '../overlay/src/index';
 
 // Atomic components

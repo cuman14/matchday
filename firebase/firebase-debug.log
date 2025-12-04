@@ -1,0 +1,36 @@
+[debug] [2025-12-03T17:59:30.957Z] ----------------------------------------------------------------------
+[debug] [2025-12-03T17:59:30.960Z] Command:       C:\nvm4w\nodejs\node.exe C:\nvm4w\nodejs\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project matchday-dev-eb61f --debug
+[debug] [2025-12-03T17:59:30.960Z] CLI Version:   14.26.0
+[debug] [2025-12-03T17:59:30.961Z] Platform:      win32
+[debug] [2025-12-03T17:59:30.961Z] Node Version:  v23.7.0
+[debug] [2025-12-03T17:59:30.962Z] Time:          Wed Dec 03 2025 18:59:30 GMT+0100 (hora estándar de Europa central)
+[debug] [2025-12-03T17:59:30.962Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-12-03T17:59:31.269Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-12-03T17:59:31.270Z] > authorizing via signed-in user (cuman74@gmail.com)
+[debug] [2025-12-03T17:59:31.270Z] [iam] checking project matchday-dev-eb61f for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2025-12-03T17:59:31.272Z] Checked if tokens are valid: true, expires at: 1764788174078
+[debug] [2025-12-03T17:59:31.273Z] Checked if tokens are valid: true, expires at: 1764788174078
+[debug] [2025-12-03T17:59:31.274Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/matchday-dev-eb61f:testIamPermissions [none]
+[debug] [2025-12-03T17:59:31.275Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/matchday-dev-eb61f:testIamPermissions x-goog-quota-user=projects/matchday-dev-eb61f
+[debug] [2025-12-03T17:59:31.275Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/matchday-dev-eb61f:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2025-12-03T17:59:31.551Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/matchday-dev-eb61f:testIamPermissions 200
+[debug] [2025-12-03T17:59:31.552Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/matchday-dev-eb61f:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2025-12-03T17:59:31.553Z] Checked if tokens are valid: true, expires at: 1764788174078
+[debug] [2025-12-03T17:59:31.554Z] Checked if tokens are valid: true, expires at: 1764788174078
+[debug] [2025-12-03T17:59:31.554Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/matchday-dev-eb61f [none]
+[debug] [2025-12-03T17:59:31.819Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/matchday-dev-eb61f 200
+[debug] [2025-12-03T17:59:31.819Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/matchday-dev-eb61f {"projectId":"matchday-dev-eb61f","projectNumber":"174886549424","displayName":"matchday-dev","name":"projects/matchday-dev-eb61f","resources":{"hostingSite":"matchday-dev-eb61f"},"state":"ACTIVE","etag":"1_d66fd0f7-6aa3-436a-818b-16e6ce71c38e"}
+[info] 
+[info] === Deploying to 'matchday-dev-eb61f'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2025-12-03T17:59:31.827Z] Checked if tokens are valid: true, expires at: 1764788174078
+[debug] [2025-12-03T17:59:31.828Z] Checked if tokens are valid: true, expires at: 1764788174078
+[debug] [2025-12-03T17:59:31.828Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/matchday-dev-eb61f/versions [none]
+[debug] [2025-12-03T17:59:31.829Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/matchday-dev-eb61f/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2025-12-03T17:59:32.883Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/matchday-dev-eb61f/versions 200
+[debug] [2025-12-03T17:59:32.884Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/matchday-dev-eb61f/versions {"name":"projects/174886549424/sites/matchday-dev-eb61f/versions/313dc8f4b9b838d1","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[matchday-dev-eb61f]: beginning deploy... 
+[error] 
+[error] Error: ../dist/apps/matchday-web is outside of project directory

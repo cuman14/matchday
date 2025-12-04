@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { viteStaticCopy } from 'vite-plugin-static-copy';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -21,7 +22,19 @@ export default defineConfig(({ mode }) => ({
     port: 4200,
     host: '0.0.0.0',
   },
-  plugins: [angular(), tailwindcss(), nxViteTsPaths()],
+  plugins: [
+    angular(),
+    tailwindcss(),
+    nxViteTsPaths(),
+    viteStaticCopy({
+      targets: [
+        {
+          src: '../../node_modules/@tabler/icons-sprite/dist/tabler-sprite.svg',
+          dest: 'assets/icons',
+        },
+      ],
+    }),
+  ],
   test: {
     globals: true,
     environment: 'jsdom',

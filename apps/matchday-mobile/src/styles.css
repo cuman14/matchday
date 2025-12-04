@@ -1,5 +1,5 @@
 @import '../../../libs/shared/ui/src/lib/theme.css';
-
+@source "../../../libs";
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
