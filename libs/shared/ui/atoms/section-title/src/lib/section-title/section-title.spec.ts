@@ -1,21 +1,24 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SectionTitle } from './section-title';
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { SectionTitleDirective } from './section-title.directive';
 
-describe('SectionTitle', () => {
-  let component: SectionTitle;
-  let fixture: ComponentFixture<SectionTitle>;
+@Component({
+  standalone: true,
+  imports: [SectionTitleDirective],
+  template: '<h2 libSectionTitle>Test Title</h2>',
+})
+class TestComponent {}
 
+describe('SectionTitleDirective', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SectionTitle],
+      imports: [SectionTitleDirective, TestComponent],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(SectionTitle);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(TestComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('h2')).toBeTruthy();
   });
 });

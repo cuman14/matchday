@@ -1,1 +1,1 @@
-export * from './lib/section-title/section-title';
+export * from './lib/section-title/section-title.directive';
