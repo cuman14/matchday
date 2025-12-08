@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { PageConfig } from '@matchday/core/layout';
 import {
   AvatarComponent,
   AvatarGroupComponent,
@@ -9,6 +10,7 @@ import {
   SectionTitleDirective,
 } from '@matchday/shared/ui';
 import { ButtonComponent } from '@matchday/ui/atoms/button';
+
 @Component({
   selector: 'app-manager-dashboard',
   standalone: true,
@@ -26,8 +28,18 @@ import { ButtonComponent } from '@matchday/ui/atoms/button';
   styleUrl: './manager-dashboard.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ManagerDashboardComponent {
-  // Mock data - TODO: Replace with real data from services
+export class ManagerDashboardComponent implements PageConfig {
+  // PageConfig implementation (platform-agnostic)
+  pageTitle = 'Mi Equipo';
+  pageShowHeader = true;
+  pageEnableRefresh = true;
+
+  onPageRefresh(): void {
+    // TODO: Implement refresh logic to reload dashboard data
+    console.log('Refreshing dashboard data...');
+  }
+
+  // Component data
   teamName = signal('Team Name 2 F.C.');
   teamLogo = signal(
     'https://lh3.googleusercontent.com/aida-public/AB6AXuAFCVoVTUPyg41ROf6SpicktfufEPwE_dCBlMWpFNEalp42RafnbTTOZw0_M3DTb8juASK65L7xU5QaLhMTO6VFYVu7JkOxKJ4VhCPDgG2kKlbYnKlWGPk7FBbzWxOV7ARHmMfVpecTcMjkiBajUulsDZekPAkMK6A9f1KeVa9fZadosdB3aV2UA6KDxhtxepXtyBGuoqOydM_4DFqZzbT0udEHEiigA38N0qngs-xvK2gjx9DFHxuNDmK9IAPJMechrz-OFRCF5ATF'

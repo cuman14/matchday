@@ -1,7 +1,19 @@
 @import '../../../libs/shared/ui/src/lib/theme.css';
 @source "../../../libs";
-@layer utilities {
-  .font-display {
-    font-family: var(--font-display);
-  }
+/* @import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/structure.css'; */
+html,
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+ion-content {
+  --background: var(--color-bg-light);
+}
+
+ion-app {
+  height: 100%;
+  display: flex;
 }
