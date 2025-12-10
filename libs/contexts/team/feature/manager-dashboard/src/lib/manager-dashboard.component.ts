@@ -10,7 +10,6 @@ import {
   SectionTitleDirective,
 } from '@matchday/shared/ui';
 import { ButtonComponent } from '@matchday/ui/atoms/button';
-
 @Component({
   selector: 'app-manager-dashboard',
   standalone: true,
