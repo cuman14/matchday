@@ -16,6 +16,7 @@
     "baseUrl": ".",
     "paths": {
       "@matchday/core": ["libs/core/src/index.ts"],
+      "@matchday/core/layout": ["libs/core/layout/src/index.ts"],
       "@matchday/ui": ["libs/shared/ui/src/index.ts"],
       "@matchday/shared/ui/*": ["libs/shared/ui/*/src/index.ts"],
       "@matchday/*/domain": ["libs/contexts/*/domain/src/index.ts"],

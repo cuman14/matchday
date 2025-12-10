@@ -1,13 +1,44 @@
 import { Route } from '@angular/router';
+import { DesktopShellComponent } from '@matchday/core/layout';
 
 export const appRoutes: Route[] = [
   {
-    path: 'team/manager-dashboard',
-    loadComponent: () =>
-      import('@matchday/team/feature').then((m) => m.ManagerDashboardComponent),
-  },
-  {
-    path: '**',
-    redirectTo: 'team/manager-dashboard',
+    path: '',
+    component: DesktopShellComponent,
+    children: [
+      {
+        path: 'home',
+        loadComponent: () =>
+          import('@matchday/team/feature').then(
+            (m) => m.ManagerDashboardComponent
+          ),
+      },
+      {
+        path: 'search',
+        loadComponent: () =>
+          import('./pages/search/search.component').then(
+            (m) => m.SearchComponent
+          ),
+      },
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('./pages/profile/profile.component').then(
+            (m) => m.ProfileComponent
+          ),
+      },
+      {
+        path: 'team/manager-dashboard',
+        loadComponent: () =>
+          import('@matchday/team/feature').then(
+            (m) => m.ManagerDashboardComponent
+          ),
+      },
+      {
+        path: '',
+        redirectTo: 'home',
+        pathMatch: 'full',
+      },
+    ],
   },
 ];
