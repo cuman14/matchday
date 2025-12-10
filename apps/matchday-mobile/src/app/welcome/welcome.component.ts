@@ -1,9 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { Capacitor } from '@capacitor/core';
 import { OverlayService } from '@matchday/shared/ui/overlay';
 import { ButtonDirective } from '@matchday/ui/atoms/button';
-import { environment } from '../../environments/environment';
 import { LogoComponent } from './logo.component';
 
 @Component({
@@ -24,14 +22,8 @@ export class WelcomeComponent {
     // Hide overlay
     this.overlayService.hide();
 
-    // Check if running in browser (development)
-    if (!Capacitor.isNativePlatform()) {
-      window.location.href = 'http://localhost:4200';
-      return;
-    }
-
-    // Navigate to matchday-web content
-    window.location.href = environment.webUrl;
+    // Navigate to home within matchday-mobile
+    this.router.navigate(['/home']);
   }
 
   onLogin(): void {
@@ -41,7 +33,7 @@ export class WelcomeComponent {
     // Hide overlay
     this.overlayService.hide();
 
-    // Navigate to matchday-web content
-    window.location.href = environment.webUrl;
+    // Navigate to login within matchday-mobile
+    this.router.navigate(['/login']);
   }
 }

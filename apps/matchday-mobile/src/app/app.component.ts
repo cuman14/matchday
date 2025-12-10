@@ -16,14 +16,15 @@ export class AppComponent implements OnInit {
   private overlayService = inject(OverlayService);
 
   ngOnInit(): void {
-    // Show welcome screen on first launch
-    // const welcomeShown = localStorage.getItem('welcomeShown');
+    // Show welcome screen only on first launch
+    const welcomeShown = localStorage.getItem('welcomeShown');
 
-    // For development: Always show welcome screen
-    this.overlayService.show({
-      closeOnBackdropClick: false,
-      showCloseButton: false,
-      fullscreen: true, // Make welcome screen fullscreen
-    });
+    if (!welcomeShown) {
+      this.overlayService.show({
+        closeOnBackdropClick: false,
+        showCloseButton: false,
+        fullscreen: true,
+      });
+    }
   }
 }

@@ -60,13 +60,13 @@
     'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
+/* Component styles - HIGH priority (no layer) */
+/* These override Ionic normalize/reset styles */
 @import './styles-component.css';
 
+html {
+  @apply bg-background-light;
+}
 body {
-  /* safe-area-inset */
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
-  @apply max-w-3xl bg-background-light mx-auto;
+  @apply max-w-3xl mx-auto border-x border-border-light;
 }
