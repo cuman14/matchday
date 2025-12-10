@@ -14,7 +14,7 @@ import { NavigationService } from '../../application/services/navigation.service
   standalone: true,
   imports: [IonTabBar, IonTabButton, IonLabel, IconComponent],
   template: `
-    <ion-tab-bar slot="bottom">
+    <ion-tab-bar slot="bottom" class="pb-[env(safe-area-inset-bottom)]">
       @for (item of menuItems(); track item.id) {
       <ion-tab-button [tab]="item.id" class="text-text-light-secondary">
         <ui-icon [name]="item.icon" [size]="24" class="mb-1"></ui-icon>
@@ -22,15 +22,6 @@ import { NavigationService } from '../../application/services/navigation.service
       </ion-tab-button>
       }
     </ion-tab-bar>
-  `,
-  styles: `
-    :host {
-     display: contents;
-    }
-    ion-tab-bar {
-      padding-bottom: env(safe-area-inset-bottom);
-      height: calc(50px + env(safe-area-inset-bottom));
-    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

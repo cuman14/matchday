@@ -65,8 +65,6 @@
 @import './styles-component.css';
 
 html {
-  --safe-top: env(safe-area-inset-top);
-  --safe-bottom: env(safe-area-inset-bottom);
   @apply bg-background-light;
 }
 body {

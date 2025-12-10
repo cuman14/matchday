@@ -17,9 +17,9 @@
     "android:emulator": "cd apps/matchday-mobile && emulator -avd Medium_Phone_API_36.1",
     "android:list": "emulator -list-avds",
     "android:install": "cd apps/matchday-mobile/android && gradlew installDebug",
-    "android:run": "cd apps/matchday-mobile/android && gradlew installDebug && adb shell am start -n com.matchday.mobile/.MainActivity",
+    "android:run": "cd apps/matchday-mobile/android && gradlew installDebug && adb shell am start -n io.matchday.app/.MainActivity",
     "dev:mobile": "start cmd /k \"npm run mobile\" && start cmd /k \"npm run web\"",
-    "deploy:web": "firebase deploy --only hosting",
+    "deploy:web": "npm run build:web && firebase deploy --only hosting",
     "build:android:apk": "cd apps/matchday-mobile/android && gradlew assembleDebug",
     "build:android:bundle": "cd apps/matchday-mobile/android && gradlew bundleRelease"
   },
