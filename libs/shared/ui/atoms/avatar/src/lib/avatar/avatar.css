@@ -1,6 +1,10 @@
 @layer components {
   .ui-avatar {
-    @apply rounded-full object-cover;
+    @apply rounded-full overflow-hidden flex items-center justify-center;
+  }
+
+  .ui-avatar-fallback {
+    @apply bg-surface-light;
   }
 
   .ui-avatar-xs {
@@ -20,6 +24,6 @@
   }
 
   .ui-avatar-bordered {
-    @apply ring-2 ring-surface-light dark:ring-surface-dark-alt;
+    @apply ring-2 ring-surface-light;
   }
 }

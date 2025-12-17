@@ -26,9 +26,16 @@
       ],
       "@matchday/contexts/*/ui": ["libs/contexts/*/ui/src/index.ts"],
       "@matchday/shared/ui": ["libs/shared/ui/src/index.ts"],
-      "@matchday/team/feature": [
-        "libs/contexts/team/feature/manager-dashboard/src/index.ts"
+      "@matchday/team/feature": ["libs/contexts/team/feature/index.ts"],
+      "@matchday/match/feature": ["libs/contexts/match/feature/index.ts"],
+      "@matchday/match/domain": ["libs/contexts/match/domain/src/index.ts"],
+      "@matchday/match/application": [
+        "libs/contexts/match/application/src/index.ts"
       ],
+      "@matchday/match/infrastructure": [
+        "libs/contexts/match/infrastructure/src/index.ts"
+      ],
+      "@matchday/*/feature": ["libs/contexts/*/feature/index.ts"],
       "@matchday/ui/atoms/*": ["libs/shared/ui/atoms/*/src/index.ts"]
     }
   },

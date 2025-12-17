@@ -1,0 +1,69 @@
+<svg width="800" height="500" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#42A5F5;stop-opacity:1" />
+      <stop offset="80%" style="stop-color:#90CAF9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E3F2FD;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="cespedReality" x1="0%" y1="0%" x2="0%" y2="100%">
+       <stop offset="0%" style="stop-color:#2E5B32;stop-opacity:1" />
+       <stop offset="100%" style="stop-color:#4CAF50;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="poleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ccc;"/>
+      <stop offset="50%" style="stop-color:#fff;"/>
+      <stop offset="100%" style="stop-color:#999;"/>
+    </linearGradient>
+
+    <pattern id="netPattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+        <path d="M0 0L10 10M10 0L0 10" stroke="rgba(255,255,255,0.5)" stroke-width="0.5" fill="none"/>
+    </pattern>
+    
+    <filter id="blurShadow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+    </filter>
+
+    <style type="text/css">
+      .linea3d { fill: none; stroke: rgba(240,240,240,0.9); stroke-width: 2.5; stroke-linecap: round; }
+      .poste-real { fill: url(#poleGradient); }
+    </style>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#skyGradient)" />
+
+  <rect y="150" width="800" height="2" fill="#C8E6C9" opacity="0.5"/>
+
+  <polygon points="180,160  620,160  780,480  20,480" fill="url(#cespedReality)" />
+
+  <g class="linea3d">
+    <polygon points="180,160 620,160 780,480 20,480" />
+    <line x1="100" y1="320" x2="700" y2="320" stroke-width="2"/>
+    <ellipse cx="400" cy="320" rx="90" ry="25" stroke-width="2"/>
+    <polyline points="290,160 290,190 510,190 510,160" stroke-width="1.5" opacity="0.8"/>
+    <polyline points="340,160 340,175 460,175 460,160" stroke-width="1.5" opacity="0.8"/>
+
+    <polyline points="140,480 140,390 660,390 660,480" />
+    <polyline points="240,480 240,430 560,430 560,480" />
+    <circle cx="400" cy="320" r="3" fill="white" stroke="none"/>
+    <circle cx="400" cy="455" r="3" fill="white" stroke="none"/>
+  </g>
+
+  <g>
+     <path d="M350,160 L355,135 L445,135 L450,160" fill="url(#netPattern)" opacity="0.4"/>
+    <rect x="350" y="135" width="4" height="25" fill="#ccc" opacity="0.7"/>
+    <rect x="446" y="135" width="4" height="25" fill="#ccc" opacity="0.7"/>
+    <rect x="350" y="135" width="100" height="3" fill="#ccc" opacity="0.7"/>
+
+     <g transform="translate(20, 475) skewX(50) scale(1, 0.3)" opacity="0.3" filter="url(#blurShadow)">
+        <rect x="230" y="0" width="10" height="60" fill="black"/>
+        <rect x="540" y="0" width="10" height="60" fill="black"/>
+     </g>
+
+     <path d="M250,480 L230,410 L570,410 L550,480" fill="url(#netPattern)" opacity="0.6"/>
+    <rect x="230" y="390" width="10" height="90" class="poste-real"/>
+    <rect x="560" y="390" width="10" height="90" class="poste-real"/>
+    <rect x="230" y="390" width="340" height="10" class="poste-real"/>
+  </g>
+</svg>

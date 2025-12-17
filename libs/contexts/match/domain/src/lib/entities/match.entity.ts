@@ -1,4 +1,6 @@
 // Match Domain - Entity
+import { CallupEntry } from './callup-entry';
+
 export enum MatchStatus {
   SCHEDULED = 'SCHEDULED',
   IN_PROGRESS = 'IN_PROGRESS',
@@ -22,6 +24,7 @@ export class Match {
     public lineupPlayerIds: string[] = [],
     public substitutePlayerIds: string[] = [],
     public confirmedPlayerIds: string[] = [],
+    public callupEntries: CallupEntry[] = [],
     public result?: MatchResult,
     public createdAt: Date = new Date(),
     public updatedAt: Date = new Date()
@@ -67,5 +70,39 @@ export class Match {
 
   isPlayerConfirmed(playerId: string): boolean {
     return this.confirmedPlayerIds.includes(playerId);
+  }
+
+  // Callup Management Methods
+  updateCallupList(entries: CallupEntry[]): void {
+    this.callupEntries = entries;
+    this.updatedAt = new Date();
+  }
+
+  selectPlayer(playerId: string): void {
+    const entry = this.callupEntries.find((e) => e.playerId === playerId);
+    if (entry) {
+      entry.isSelected = true;
+      this.updatedAt = new Date();
+    }
+  }
+
+  deselectPlayer(playerId: string): void {
+    const entry = this.callupEntries.find((e) => e.playerId === playerId);
+    if (entry) {
+      entry.isSelected = false;
+      this.updatedAt = new Date();
+    }
+  }
+
+  getSelectedPlayers(): CallupEntry[] {
+    return this.callupEntries.filter((e) => e.isSelected);
+  }
+
+  getConfirmedCount(): number {
+    return this.callupEntries.filter((e) => e.status === 'CONFIRMED').length;
+  }
+
+  getCallupByStatus(status: string): CallupEntry[] {
+    return this.callupEntries.filter((e) => e.status === status);
   }
 }

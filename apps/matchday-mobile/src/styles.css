@@ -1,7 +1,6 @@
 @import '../../../libs/shared/ui/src/lib/theme.css';
 @source "../../../libs";
-/* @import '@ionic/angular/css/core.css';
-@import '@ionic/angular/css/structure.css'; */
+
 html,
 body {
   width: 100%;

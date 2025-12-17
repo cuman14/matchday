@@ -12,10 +12,18 @@ describe('IconComponent', () => {
 
     fixture = TestBed.createComponent(IconComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('name', 'test');
     fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should apply color class when color input is set', () => {
+    fixture.componentRef.setInput('color', 'primary');
+    fixture.detectChanges();
+    const svg = fixture.nativeElement.querySelector('svg');
+    expect(svg.classList).toContain('text-primary');
   });
 });

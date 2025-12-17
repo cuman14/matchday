@@ -22,7 +22,7 @@
     </div>
 
     <!-- Next Match Section -->
-    <div class="px-4 py-3">
+    <div class="py-3">
       <h3 libSectionTitle>Próximo Partido</h3>
       <ui-card class="flex flex-col gap-4 p-4">
         <div class="flex items-center justify-between gap-4">
@@ -74,7 +74,7 @@
     </div>
 
     <!-- Callup Status Section -->
-    <div class="px-4 py-3">
+    <div class="py-3">
       <h3 libSectionTitle>Estado de la Convocatoria</h3>
       <ui-card class="p-4">
         <div class="flex items-center justify-between">
@@ -114,7 +114,12 @@
             color="primary"
           />
         </div>
-        <ui-button variant="primary" size="lg" [fullWidth]="true">
+        <ui-button
+          variant="primary"
+          size="lg"
+          [fullWidth]="true"
+          [routerLink]="['/match/callup/', nextMatch().id]"
+        >
           <span>Gestionar Convocatoria</span>
           <ui-icon name="arrow_forward" />
         </ui-button>
@@ -122,7 +127,7 @@
     </div>
 
     <!-- Team Lineup Section -->
-    <div class="px-4 py-3">
+    <div class="py-3">
       <h3 libSectionTitle>Alineación del Equipo</h3>
       <ui-card
         class="relative flex flex-col items-start justify-end gap-4 p-4 overflow-hidden h-40"

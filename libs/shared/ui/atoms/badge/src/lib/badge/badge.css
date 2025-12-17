@@ -13,6 +13,21 @@
     @apply bg-primary text-text-dark-primary;
   }
 
+  .ui-badge-success {
+    @apply bg-green-500 text-white;
+    @apply dark:bg-green-600;
+  }
+
+  .ui-badge-warning {
+    @apply bg-amber-500 text-white;
+    @apply dark:bg-amber-600;
+  }
+
+  .ui-badge-error {
+    @apply bg-red-500 text-white;
+    @apply dark:bg-red-600;
+  }
+
   .ui-badge-overlap {
     @apply ring-2 ring-surface-light dark:ring-surface-dark-alt;
   }

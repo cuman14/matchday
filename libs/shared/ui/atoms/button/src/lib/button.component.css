@@ -14,7 +14,8 @@
   }
 
   .btn-md {
-    @apply py-3 px-6 text-base;
+    @apply py-3 px-6;
+    @apply text-sm md:text-base;
   }
 
   .btn-lg {
@@ -60,4 +61,14 @@
     @apply cursor-wait opacity-75;
   }
   /* stylelint-enable at-rule-no-unknown */
+}
+
+/* Host styles - enabling responsive sizing */
+ui-button {
+  @apply inline-flex;
+}
+
+/* Ensure inner button fills the host */
+ui-button > button {
+  @apply w-full h-full;
 }

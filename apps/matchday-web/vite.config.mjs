@@ -32,6 +32,10 @@ export default defineConfig(({ mode }) => ({
           src: '../../node_modules/@tabler/icons-sprite/dist/tabler-sprite.svg',
           dest: 'assets/icons',
         },
+        {
+          src: '../../libs/shared/assets/**/*',
+          dest: 'assets',
+        },
       ],
     }),
   ],
