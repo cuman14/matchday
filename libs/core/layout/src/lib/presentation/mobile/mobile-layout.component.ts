@@ -6,9 +6,7 @@ import { MobileMenuComponent } from './mobile-menu.component';
   standalone: true,
   imports: [IonTabs, MobileMenuComponent],
   template: `
-    <ion-tabs
-      class="pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
-    >
+    <ion-tabs class="pt-[env(safe-area-inset-top)]">
       <app-mobile-menu slot="bottom"></app-mobile-menu>
     </ion-tabs>
   `,

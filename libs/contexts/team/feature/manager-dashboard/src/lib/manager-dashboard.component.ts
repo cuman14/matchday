@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PageConfig } from '@matchday/core/layout';
 import {
   AvatarComponent,
@@ -22,29 +23,28 @@ import { ButtonComponent } from '@matchday/ui/atoms/button';
     SectionTitleDirective,
     IconComponent,
     ButtonComponent,
+    RouterLink,
   ],
   templateUrl: './manager-dashboard.component.html',
   styleUrl: './manager-dashboard.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ManagerDashboardComponent implements PageConfig {
-  // PageConfig implementation (platform-agnostic)
   pageTitle = 'Mi Equipo';
   pageShowHeader = true;
   pageEnableRefresh = true;
 
   onPageRefresh(): void {
-    // TODO: Implement refresh logic to reload dashboard data
     console.log('Refreshing dashboard data...');
   }
 
-  // Component data
   teamName = signal('Team Name F.C.');
   teamLogo = signal(
     'https://lh3.googleusercontent.com/aida-public/AB6AXuAFCVoVTUPyg41ROf6SpicktfufEPwE_dCBlMWpFNEalp42RafnbTTOZw0_M3DTb8juASK65L7xU5QaLhMTO6VFYVu7JkOxKJ4VhCPDgG2kKlbYnKlWGPk7FBbzWxOV7ARHmMfVpecTcMjkiBajUulsDZekPAkMK6A9f1KeVa9fZadosdB3aV2UA6KDxhtxepXtyBGuoqOydM_4DFqZzbT0udEHEiigA38N0qngs-xvK2gjx9DFHxuNDmK9IAPJMechrz-OFRCF5ATF'
   );
 
   nextMatch = signal({
+    id: '1',
     homeTeam: {
       name: 'Team Name F.C.',
       logo: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDKgWeYhMX9JsTb_-njz-6gXI-CxKzhDycrK-eqEvyY0rGk37sEVlgMRMXW0HAV5qDmLpXDYXr-hDUj8A6pN585WqkqRBpQEnUcbV4a45_1BSpbhfhgPts5eOsAzBWu08FaxijdrF72R68RSl06AcFiKaoXlvGIfhWwwKJIVR8XjFA65jqODEhg1i6cx8zzhwU5SMje5D0-_pPOdtH2vatHtsEYKBecd7uC1P1jqVljC_Om4L38cveWwMdfHO2x35UojTgHb3FDR-Ab',

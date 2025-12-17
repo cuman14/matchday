@@ -35,14 +35,21 @@
   --color-text-dark-alt-1: #e1e1e6;
   --color-text-dark-alt-2: #e6edf3;
   --color-text-dark-alt-3: #7d8590;
+
   --color-border-light: #e0e0e0;
   --color-border-dark: #30363d;
+  --color-border-color: var(--color-border-light);
+
+  --color-hover-bg: rgba(0, 0, 0, 0.05);
+  --color-hover-bg-dark: rgba(255, 255, 255, 0.05);
 
   --color-input-light: #ffffff;
   --color-input-dark: #161b22;
 
   --color-placeholder-light: #aeaeb2;
   --color-placeholder-dark: #8a8a8e;
+
+  --radius-lg: 1rem;
 
   --color-success: #30d158;
   --color-confirmed: #30d158;
@@ -53,6 +60,16 @@
   --color-rejected: #ff453a;
   --color-accent: #00e0c7;
   --color-accent-turquoise: #00e0c7;
+  --color-accent-green: #30d158;
+  --color-accent-amber: #ff9f0a;
+  --color-accent-red: #ff453a;
+  --color-accent-neutral: #8e8e93;
+
+  /* Text colors - semantic aliases */
+  --color-text-primary: var(--color-text-light-primary);
+  --color-text-secondary: var(--color-text-light-secondary);
+  --color-text-tertiary: var(--color-placeholder-light);
+
   --color-background-light: #f0f2f5;
   --color-background-dark: #0d1117;
   /* Font families */
@@ -66,7 +83,10 @@
 
 html {
   @apply bg-background-light;
+  color-scheme: light; /* Force light mode, disable auto dark mode */
 }
+
 body {
-  @apply max-w-3xl mx-auto border-x border-border-light;
+  @apply max-w-3xl mx-auto px-4;
 }
+

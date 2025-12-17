@@ -42,6 +42,14 @@ export const appRoutes: Route[] = [
                   ),
               },
               {
+                path: 'match/callup/:matchId',
+                loadComponent: () =>
+                  import('@matchday/match/feature').then(
+                    (m) => m.CallupManagementComponent
+                  ),
+              },
+
+              {
                 path: '**',
                 redirectTo: 'home',
               },

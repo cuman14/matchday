@@ -1,6 +1,11 @@
 import { Component, computed, input } from '@angular/core';
 
-export type BadgeVariant = 'neutral' | 'primary';
+export type BadgeVariant =
+  | 'neutral'
+  | 'primary'
+  | 'success'
+  | 'warning'
+  | 'error';
 
 @Component({
   selector: 'ui-badge',
