@@ -1,17 +1,25 @@
-name: Deploy to Dev (Preview)
+name: Deploy to Dev (Live)
 
 on:
-  pull_request:
+  push:
     branches:
       - main
-    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  checks: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build_and_preview:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+  ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -24,8 +32,28 @@ jobs:
       - name: Build Web App
         run: npm run build:web
 
+      - name: Upload Web Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist/apps/matchday-web
+          retention-days: 1
+
+  deploy_web_live:
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download web build
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist/apps/matchday-web
+
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_MATCHDAY_DEV_EB61F }}'
           projectId: matchday-dev-eb61f
+          channelId: live
