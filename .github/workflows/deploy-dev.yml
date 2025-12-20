@@ -1,23 +1,20 @@
-name: Deploy to Dev (Preview)
+name: Deploy to Dev (Live)
 
 on:
-  pull_request:
+  push:
     branches:
       - main
-    types: [opened, synchronize, reopened]
 
 permissions:
-  checks: write
   contents: read
-  pull-requests: write
+  checks: write
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   ci:
-    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +39,7 @@ jobs:
           path: dist/apps/matchday-web
           retention-days: 1
 
-  deploy_web:
+  deploy_web_live:
     needs: ci
     runs-on: ubuntu-latest
     steps:
@@ -59,3 +56,4 @@ jobs:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_MATCHDAY_DEV_EB61F }}'
           projectId: matchday-dev-eb61f
+          channelId: live
