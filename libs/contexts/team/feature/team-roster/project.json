@@ -1,0 +1,27 @@
+{
+  "name": "matchday-team-feature-team-roster",
+  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/contexts/team/feature/team-roster/src",
+  "projectType": "library",
+  "tags": ["type:feature", "scope:team"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": [
+          "libs/contexts/team/feature/team-roster/**/*.ts",
+          "libs/contexts/team/feature/team-roster/**/*.html"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
+      "options": {
+        "passWithNoTests": true,
+        "reportsDirectory": "../../../../../coverage/libs/contexts/team/feature/team-roster"
+      }
+    }
+  }
+}

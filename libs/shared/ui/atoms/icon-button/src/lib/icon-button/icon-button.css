@@ -1,0 +1,35 @@
+@layer components {
+  .ui-icon-button {
+    @apply inline-flex items-center justify-center rounded-full transition-all duration-200;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  }
+
+  /* Variants */
+  .ui-icon-button-ghost {
+    @apply bg-transparent text-text-primary;
+    @apply hover:bg-surface-light active:bg-gray-200;
+  }
+
+  .ui-icon-button-filled {
+    @apply bg-primary text-white;
+    @apply hover:bg-primary/90 active:bg-primary/80;
+  }
+
+  /* Sizes */
+  .ui-icon-button-sm {
+    @apply w-8 h-8;
+  }
+
+  .ui-icon-button-md {
+    @apply w-10 h-10;
+  }
+
+  .ui-icon-button-lg {
+    @apply w-12 h-12;
+  }
+
+  /* Disabled state */
+  .ui-icon-button-disabled {
+    @apply opacity-50 cursor-not-allowed pointer-events-none;
+  }
+}

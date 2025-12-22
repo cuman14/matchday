@@ -1,0 +1,38 @@
+@layer components {
+  .ui-stat-card {
+    @apply w-full p-4;
+  }
+
+  .ui-stat-card-content {
+    @apply flex items-center justify-between;
+  }
+
+  .ui-stat-card-label {
+    @apply text-base font-medium text-text-secondary;
+  }
+
+  .ui-stat-card-value {
+    @apply text-lg font-bold;
+  }
+
+  /* Value colors */
+  .ui-stat-card-value-primary {
+    @apply text-primary;
+  }
+
+  .ui-stat-card-value-success {
+    @apply text-green-600;
+  }
+
+  .ui-stat-card-value-warning {
+    @apply text-amber-500;
+  }
+
+  .ui-stat-card-value-danger {
+    @apply text-red-500;
+  }
+
+  .ui-stat-card-value-neutral {
+    @apply text-text-primary;
+  }
+}

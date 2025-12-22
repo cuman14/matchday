@@ -42,6 +42,13 @@ export const appRoutes: Route[] = [
                   ),
               },
               {
+                path: 'manager',
+                loadComponent: () =>
+                  import('@matchday/team/feature').then(
+                    (m) => m.TeamRosterComponent
+                  ),
+              },
+              {
                 path: 'match/callup/:matchId',
                 loadComponent: () =>
                   import('@matchday/match/feature').then(

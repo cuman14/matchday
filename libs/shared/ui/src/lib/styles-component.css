@@ -6,3 +6,6 @@
 @import '../../molecules/avatar-group/src/lib/avatar-group/avatar-group.css';
 @import '../../atoms/card/src/lib/card/card.css';
 @import '../../atoms/search-input/src/lib/search-input/search-input.css';
+@import '../../molecules/fab/src/lib/fab/fab.css';
+@import '../../molecules/player-list-item/src/lib/player-list-item/player-list-item.css';
+@import '../../molecules/stat-card/src/lib/stat-card/stat-card.css';

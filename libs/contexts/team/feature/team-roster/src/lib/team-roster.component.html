@@ -1,0 +1,24 @@
+<div class="flex flex-col pb-24 gap-6">
+  <ui-stat-card
+    label="Total de Jugadores"
+    [value]="totalPlayersLabel()"
+    valueColor="primary"
+  />
+  <div class="flex flex-col gap-3">
+    @for (player of playerViewModels(); track player.id) {
+    <ui-player-list-item
+      [avatarSrc]="player.avatarUrl"
+      [name]="player.name"
+      [subtitle]="player.position"
+      (itemClick)="goToPlayerDetail(player.id)"
+    />
+    }
+  </div>
+
+  <ui-fab
+    icon="plus"
+    position="bottom-right"
+    ariaLabel="Agregar jugador"
+    (clicked)="goToAddPlayer()"
+  />
+</div>

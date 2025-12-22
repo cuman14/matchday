@@ -1,3 +1,4 @@
+import { isPageConfig, PageConfig } from '@matchday/core/layout';
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import {
@@ -6,10 +7,6 @@ import {
   IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { IconComponent } from '@matchday/shared/ui';
-import {
-  isPageConfig,
-  PageConfig,
-} from '../../infrastructure/adapters/page-config.interface';
 
 @Component({
   selector: 'app-mobile-page',
