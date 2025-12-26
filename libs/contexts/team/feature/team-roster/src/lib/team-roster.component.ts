@@ -1,3 +1,4 @@
+import { ButtonComponent } from './../../../../../../shared/ui/atoms/button/src/lib/button.component';
 import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -9,6 +10,7 @@ import { Router } from '@angular/router';
 import { PageConfig } from '@matchday/core/layout';
 import {
   FabComponent,
+  IconComponent,
   PlayerListItemComponent,
   StatCardComponent,
 } from '@matchday/shared/ui';
@@ -28,7 +30,8 @@ interface PlayerViewModel {
     CommonModule,
     StatCardComponent,
     PlayerListItemComponent,
-    FabComponent,
+    ButtonComponent,
+    IconComponent,
   ],
   templateUrl: './team-roster.component.html',
   styleUrl: './team-roster.component.css',
@@ -75,6 +78,7 @@ export class TeamRosterComponent implements PageConfig {
       Position.MIDFIELDER,
       17
     ),
+    new TeamPlayer('6', 'Luis Suarez', 'lsu@team.com', Position.FORWARD, 17),
   ]);
 
   playerViewModels = computed<PlayerViewModel[]>(() =>
@@ -87,7 +91,7 @@ export class TeamRosterComponent implements PageConfig {
   );
 
   totalPlayersLabel = computed(
-    () => `${this.players().length}/${this.maxPlayers}`
+    () => `(${this.players().length}/${this.maxPlayers})`
   );
 
   private loadPlayers(): void {

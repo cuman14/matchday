@@ -5,7 +5,7 @@ import { ButtonDirective } from './button.directive';
 @Component({
   standalone: true,
   imports: [ButtonDirective],
-  template: `<button appButton variant="primary" size="lg">
+  template: `<button appButton variant="primary" size="square">
     Test Button
   </button>`,
 })
@@ -41,7 +41,7 @@ describe('ButtonDirective', () => {
   });
 
   it('should apply size class', () => {
-    expect(buttonElement.classList.contains('btn-lg')).toBe(true);
+    expect(buttonElement.classList.contains('btn-square')).toBe(true);
   });
 
   it('should set type attribute', () => {

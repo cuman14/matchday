@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'MatchDay',
   webDir: '../../dist/apps/matchday-mobile',
   server: {
-    url: 'http://192.168.18.13:4300',
+    url: 'http://192.168.1.76:4300',
     cleartext: true,
   },
   plugins: {
