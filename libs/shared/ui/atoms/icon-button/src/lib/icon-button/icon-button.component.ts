@@ -1,5 +1,5 @@
+import { IconComponent } from './../../../../icon/src/lib/icon/icon.component';
 import { Component, computed, input, output } from '@angular/core';
-import { IconComponent } from '@matchday/shared/ui';
 
 export type IconButtonVariant = 'ghost' | 'filled';
 export type IconButtonSize = 'sm' | 'md' | 'lg';
@@ -31,7 +31,11 @@ export class IconButtonComponent {
   clicked = output<MouseEvent>();
 
   buttonClasses = computed(() => {
-    const classes = ['ui-icon-button', `ui-icon-button-${this.variant()}`, `ui-icon-button-${this.size()}`];
+    const classes = [
+      'ui-icon-button',
+      `ui-icon-button-${this.variant()}`,
+      `ui-icon-button-${this.size()}`,
+    ];
     if (this.disabled()) classes.push('ui-icon-button-disabled');
     return classes.join(' ');
   });
