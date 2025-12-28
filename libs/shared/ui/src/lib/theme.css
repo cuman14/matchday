@@ -101,3 +101,6 @@ html {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+ion-content {
+  --padding-top: 1.5rem;
+}

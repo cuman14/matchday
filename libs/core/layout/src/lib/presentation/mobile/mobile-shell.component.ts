@@ -58,14 +58,8 @@ import { isPageConfig } from '../../infrastructure/adapters/page-config.interfac
         height: 100%;
       }
       /* Critical iOS Safe Area fix - relies on Ionic runtime classes */
-      ion-header.header-ios ion-toolbar:first-of-type {
+      app-mobile-shell ion-header.header-ios ion-toolbar:first-of-type {
         padding-top: var(--ion-safe-area-top, env(safe-area-inset-top));
-      }
-      /* Collapsed header state */
-      ion-header.header-collapsed ion-toolbar {
-        min-height: 0;
-        height: auto;
-        padding-bottom: 0;
       }
     `,
   ],

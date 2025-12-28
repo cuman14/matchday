@@ -1,6 +1,6 @@
 <ion-app class="h-full flex flex-col">
   <ion-header
-    class="ion-no-border bg-background-light"
+    class="ion-no-border bg-background-light [&.header-collapsed_ion-toolbar]:[--min-height:0] [&.header-collapsed_ion-toolbar]:min-h-0 [&.header-collapsed_ion-toolbar]:h-auto [&.header-collapsed_ion-toolbar]:pb-0"
     [class.header-collapsed]="!showHeader() && !enableBackButton()"
   >
     <ion-toolbar
