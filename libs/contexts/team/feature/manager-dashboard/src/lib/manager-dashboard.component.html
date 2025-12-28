@@ -1,11 +1,11 @@
 <div class="relative flex w-full flex-col bg-background-light">
   <main class="grow">
     <!-- Team Header -->
-    <div class="flex items-center gap-4 p-4">
+    <div class="flex items-center gap-4 pb-8">
       <ui-avatar
         [src]="teamLogo()"
         [alt]="'Escudo del equipo ' + teamName()"
-        size="xl"
+        size="md"
         class="shrink-0"
       />
       <div class="flex-1">
@@ -16,9 +16,6 @@
         </h1>
         <p class="text-text-light-secondary text-sm">Manager View</p>
       </div>
-      <ui-button variant="ghost" size="md" class="rounded-full">
-        <ui-icon name="settings" />
-      </ui-button>
     </div>
 
     <!-- Next Match Section -->

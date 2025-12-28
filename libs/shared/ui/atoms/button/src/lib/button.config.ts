@@ -12,6 +12,7 @@ export const BUTTON_SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: 'btn-sm',
   md: 'btn-md',
   lg: 'btn-lg',
+  square: 'btn-square',
 } as const;
 
 /**

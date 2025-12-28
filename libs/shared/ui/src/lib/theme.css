@@ -81,12 +81,26 @@
 /* These override Ionic normalize/reset styles */
 @import './styles-component.css';
 
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
 html {
   @apply bg-background-light;
   color-scheme: light; /* Force light mode, disable auto dark mode */
 }
 
-body {
-  @apply max-w-3xl mx-auto px-4;
+::-webkit-scrollbar {
+  display: none;
 }
 
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+ion-content {
+  --padding-top: 1.5rem;
+}

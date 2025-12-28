@@ -1,0 +1,35 @@
+<h2 class="text-3xl text-gray-900 tracking-tight font-bold mb-5">
+  Jugadores
+
+  <span class="text-gray-400 text-xl font-medium ml-1">{{
+    totalPlayersLabel()
+  }}</span>
+</h2>
+
+<div class="flex gap-1 mb-8">
+  <ui-button variant="primary" size="square" class="shadow-primary/25 flex-1">
+    <ui-icon name="share" [size]="28" color="white"></ui-icon>
+    <span class="text-sm font-semibold text-center leading-tight">
+      Compartir Enlace de Invitación
+    </span>
+  </ui-button>
+  <ui-button variant="outline" size="square" class="shadow-primary/25 flex-1">
+    <ui-icon name="user-plus" [size]="28" color="primary"></ui-icon>
+    <span class="text-sm font-semibold text-center leading-tight">
+      Agregar Jugador Manualmente
+    </span>
+  </ui-button>
+</div>
+
+<div class="flex flex-col pb-24 gap-6">
+  <div class="flex flex-col gap-3">
+    @for (player of playerViewModels(); track player.id) {
+    <ui-player-list-item
+      [avatarSrc]="player.avatarUrl"
+      [name]="player.name"
+      [subtitle]="player.position"
+      (itemClick)="goToPlayerDetail(player.id)"
+    />
+    }
+  </div>
+</div>

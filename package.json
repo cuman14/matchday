@@ -23,6 +23,9 @@
     "build:android:apk": "cd apps/matchday-mobile/android && gradlew assembleDebug",
     "build:android:bundle": "cd apps/matchday-mobile/android && gradlew bundleRelease"
   },
+  "engines": {
+    "node": ">=25"
+  },
   "private": true,
   "dependencies": {
     "@angular/common": "~20.3.0",

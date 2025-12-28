@@ -27,6 +27,7 @@
       "@matchday/contexts/*/ui": ["libs/contexts/*/ui/src/index.ts"],
       "@matchday/shared/ui": ["libs/shared/ui/src/index.ts"],
       "@matchday/team/feature": ["libs/contexts/team/feature/index.ts"],
+      "@matchday/team/domain": ["libs/contexts/team/domain/src/index.ts"],
       "@matchday/match/feature": ["libs/contexts/match/feature/index.ts"],
       "@matchday/match/domain": ["libs/contexts/match/domain/src/index.ts"],
       "@matchday/match/application": [

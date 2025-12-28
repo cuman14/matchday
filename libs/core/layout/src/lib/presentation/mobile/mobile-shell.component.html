@@ -1,0 +1,48 @@
+<ion-app class="h-full flex flex-col">
+  <ion-header
+    class="ion-no-border bg-background-light [&.header-collapsed_ion-toolbar]:[--min-height:0] [&.header-collapsed_ion-toolbar]:min-h-0 [&.header-collapsed_ion-toolbar]:h-auto [&.header-collapsed_ion-toolbar]:pb-0"
+    [class.header-collapsed]="!showHeader() && !enableBackButton()"
+  >
+    <ion-toolbar
+      class="[--background:var(--color-background-light)] [--border-width:0] [--color:var(--color-text-light-primary)] [--padding-start:16px] [--padding-end:16px]"
+    >
+      @if (enableBackButton()) {
+      <ion-buttons slot="start">
+        <ion-back-button
+          defaultHref="/home"
+          text=""
+          class="[--color:var(--color-text-light-primary)]"
+        ></ion-back-button>
+      </ion-buttons>
+      } @if (showHeader()) {
+      <ion-title
+        class="text-lg font-bold [--color:var(--color-text-light-primary)]"
+      >
+        {{ pageTitle() }}
+      </ion-title>
+      }
+    </ion-toolbar>
+  </ion-header>
+  <ion-content
+    class="[--background:var(--color-background-light)] [&::part(scroll)]:[scrollbar-width:none] [&::part(scroll)::-webkit-scrollbar]:hidden"
+  >
+    <div class="px-4">
+      <router-outlet (activate)="onRouteActivate($event)" />
+    </div>
+  </ion-content>
+  <ion-tab-bar
+    slot="bottom"
+    class="[--background:var(--color-surface-light)] [--border:none] pb-[env(safe-area-inset-bottom)] pt-1"
+  >
+    @for (item of menuItems(); track item.id) {
+    <ion-tab-button
+      [routerLink]="item.route"
+      routerLinkActive="tab-selected"
+      class="text-text-light-secondary [&.tab-selected]:text-primary [&.tab-selected_ion-label]:font-semibold [&.tab-selected_ion-label]:text-primary [&.tab-selected_ui-icon]:text-primary"
+    >
+      <ui-icon [name]="item.icon" [size]="24" class="mb-1"></ui-icon>
+      <ion-label class="text-xs font-medium">{{ item.label }}</ion-label>
+    </ion-tab-button>
+    }
+  </ion-tab-bar>
+</ion-app>

@@ -23,39 +23,28 @@ export const appRoutes: Route[] = [
     canActivate: [welcomeGuard],
     children: [
       {
-        path: '',
+        path: 'home',
         loadComponent: () =>
-          import('@matchday/core/layout').then((m) => m.MobileLayoutComponent),
-        children: [
-          {
-            path: '',
-            loadComponent: () =>
-              import('@matchday/core/layout').then(
-                (m) => m.MobilePageComponent
-              ),
-            children: [
-              {
-                path: 'home',
-                loadComponent: () =>
-                  import('@matchday/team/feature').then(
-                    (m) => m.ManagerDashboardComponent
-                  ),
-              },
-              {
-                path: 'match/callup/:matchId',
-                loadComponent: () =>
-                  import('@matchday/match/feature').then(
-                    (m) => m.CallupManagementComponent
-                  ),
-              },
-
-              {
-                path: '**',
-                redirectTo: 'home',
-              },
-            ],
-          },
-        ],
+          import('@matchday/team/feature').then(
+            (m) => m.ManagerDashboardComponent
+          ),
+      },
+      {
+        path: 'manager',
+        loadComponent: () =>
+          import('@matchday/team/feature').then((m) => m.TeamRosterComponent),
+      },
+      {
+        path: 'match/callup/:matchId',
+        loadComponent: () =>
+          import('@matchday/match/feature').then(
+            (m) => m.CallupManagementComponent
+          ),
+      },
+      {
+        path: '',
+        redirectTo: 'home',
+        pathMatch: 'full',
       },
     ],
   },

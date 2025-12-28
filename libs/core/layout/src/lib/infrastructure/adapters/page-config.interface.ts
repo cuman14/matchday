@@ -33,6 +33,9 @@ export interface PageConfig {
   /** Fullscreen content - goes behind header (default: false) */
   pageFullscreen?: boolean;
 
+  /** Enable back button (default: false) */
+  pageEnableBackButton?: boolean;
+
   /** Called when user pulls to refresh */
   onPageRefresh?(): void;
 }

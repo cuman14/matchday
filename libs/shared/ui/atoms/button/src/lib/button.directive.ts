@@ -16,7 +16,7 @@ import {
 } from './button.config';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonSize = 'sm' | 'md' | 'lg' | 'square';
 
 @Directive({
   selector: 'button[appButton], a[appButton]',
@@ -63,6 +63,10 @@ export class ButtonDirective implements OnInit {
       widthClasses,
       loadingClasses,
     ];
+
+    if (this.size() === 'square') {
+      newClasses.push('group');
+    }
 
     this._removeDynamicClasses();
     this._addDynamicClasses(newClasses);

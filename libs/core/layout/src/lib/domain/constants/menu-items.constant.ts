@@ -20,10 +20,10 @@ export const MENU_ITEMS: MenuItem[] = [
     order: 1,
   },
   {
-    id: 'search',
-    label: 'Buscar',
-    icon: 'search',
-    route: '/search',
+    id: 'manager',
+    label: 'Manager',
+    icon: 'briefcase',
+    route: '/manager',
     order: 2,
   },
   {

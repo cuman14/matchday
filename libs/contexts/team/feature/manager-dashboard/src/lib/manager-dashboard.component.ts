@@ -30,9 +30,10 @@ import { ButtonComponent } from '@matchday/ui/atoms/button';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ManagerDashboardComponent implements PageConfig {
-  pageTitle = 'Mi Equipo';
-  pageShowHeader = true;
+  pageTitle = 'Bienvenido, Manager';
+  pageShowHeader = false;
   pageEnableRefresh = true;
+  pageEnableBackButton = false;
 
   onPageRefresh(): void {
     console.log('Refreshing dashboard data...');
