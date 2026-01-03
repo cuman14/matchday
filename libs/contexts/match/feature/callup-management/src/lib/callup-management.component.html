@@ -1,94 +1,228 @@
-<div class="flex flex-col gap-4">
-  <!-- Match Info Card -->
-  <ui-card class="overflow-hidden">
-    <div class="flex flex-col">
-      <div class="w-full aspect-video overflow-hidden">
-        <img
-          src="/assets/images/backgrounds/football-field.svg"
-          alt="Campo de fútbol"
-          class="w-full h-full object-cover"
+<!-- Match Info Header -->
+<match-info-header
+  [rival]="matchInfo().rival"
+  [date]="matchInfo().date"
+  [time]="matchInfo().time"
+  [location]="matchInfo().location"
+/>
+
+<!-- Quick Actions -->
+<section class="px-4 pt-4">
+  <h2 class="text-lg font-bold leading-tight tracking-tight pb-3">
+    Acciones Rápidas
+  </h2>
+  <div class="flex items-center gap-3">
+    <ui-button variant="outline" class="flex-1" (click)="sendReminder()">
+      <ui-icon name="send" class="w-4 h-4 mr-2" />
+      Recordar
+    </ui-button>
+    <ui-button variant="outline" class="flex-1" (click)="refreshData()">
+      <ui-icon name="refresh" class="w-4 h-4 mr-2" />
+      Refrescar
+    </ui-button>
+  </div>
+</section>
+
+<!-- Match Results -->
+<section class="px-4 pt-6">
+  <h2 class="text-lg font-bold leading-tight tracking-tight pb-3">
+    Resultados del Partido
+  </h2>
+  <ui-card class="p-5">
+    <!-- Score Inputs -->
+    <div class="flex items-center justify-center gap-6 py-2">
+      <div class="flex flex-col items-center gap-2">
+        <span
+          class="text-xs font-bold text-text-secondary uppercase tracking-wider"
+          >Nosotros</span
+        >
+        <ui-score-input
+          [(value)]="homeScore"
+          ariaLabel="Goles del equipo local"
         />
       </div>
-      <div class="p-4">
-        <p class="text-sm font-semibold text-primary m-0 mb-2">
-          Próximo Partido
-        </p>
-        <h2 class="text-xl font-bold m-0 mb-4">Vs. Titanes FC</h2>
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center gap-2 text-sm text-text-secondary">
-            <ui-icon name="calendar" class="w-5 h-5" />
-            <span>Sábado, 25 de Mayo - 16:00h</span>
-          </div>
-          <div class="flex items-center gap-2 text-sm text-text-secondary">
-            <ui-icon name="map-pin" class="w-5 h-5" />
-            <span>Campo de Fútbol Municipal</span>
-          </div>
-        </div>
+      <span class="text-2xl font-bold text-text-tertiary">:</span>
+      <div class="flex flex-col items-center gap-2">
+        <span
+          class="text-xs font-bold text-text-secondary uppercase tracking-wider"
+          >Rival</span
+        >
+        <ui-score-input
+          [(value)]="awayScore"
+          ariaLabel="Goles del equipo visitante"
+        />
       </div>
     </div>
-  </ui-card>
 
-  <!-- Search Input -->
-  <div class="flex flex-col gap-3">
-    <h3 class="text-lg font-bold m-0">Selecciona tu Plantilla</h3>
-    <ui-search-input
-      [(value)]="searchQuery"
-      placeholder="Buscar jugador..."
-    ></ui-search-input>
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <ui-stat-button
+        title="Goleadores"
+        icon="ball-football"
+        iconColor="primary"
+        [avatars]="scorerAvatars()"
+        [summary]="scorerSummary()"
+        (buttonClick)="openScorerModal()"
+      />
+      <ui-stat-button
+        title="Asistentes"
+        icon="star"
+        iconColor="text-secondary"
+        [avatars]="assistAvatars()"
+        [summary]="assistSummary()"
+        (buttonClick)="openAssistModal()"
+      />
+      <ui-stat-button
+        title="Tarjetas"
+        icon="cards"
+        iconColor="text-secondary"
+        [avatars]="cardAvatars()"
+        [summary]="cardSummary()"
+        (buttonClick)="openCardModal()"
+      />
+      <ui-stat-button
+        title="MVP"
+        icon="trophy"
+        iconColor="accent-amber"
+        [avatars]="mvpAvatars()"
+        [summary]="mvpName()"
+        (buttonClick)="openMvpModal()"
+      />
+    </div>
+
+    <ui-button fullWidth class="mt-4" (click)="saveResults()">
+      Guardar Resultados
+    </ui-button>
+  </ui-card>
+</section>
+
+<!-- Callup List -->
+<section class="px-4 pt-6">
+  <h2 class="text-lg font-bold leading-tight tracking-tight pb-2">
+    Jugadores Convocados
+  </h2>
+  <div class="py-3">
+    <ui-search-input [(value)]="searchQuery" placeholder="Buscar jugador..." />
   </div>
 
-  <!-- Players List -->
-  <div class="flex flex-col bg-surface-light rounded-lg overflow-hidden">
-    @for (entry of filteredEntries(); track entry.playerId) {
-    <div
-      class="flex items-center justify-between p-4 border-b border-border-light cursor-pointer transition-colors hover:bg-hover-bg last:border-b-0"
-      (click)="togglePlayerSelection(entry.playerId)"
+  <div class="flex flex-col gap-2 pb-32">
+    <!-- Confirmed Players -->
+    <ui-accordion
+      title="Confirmados"
+      [count]="confirmedPlayers().length"
+      [(expanded)]="confirmedExpanded"
     >
-      <div class="flex items-center gap-4 flex-1">
-        <ui-avatar
-          [src]="entry.playerAvatar"
-          [alt]="entry.playerName"
-          size="md"
-        ></ui-avatar>
-        <div class="flex flex-col gap-1">
-          <p class="text-base font-medium m-0">{{ entry.playerName }}</p>
-          <ui-status-indicator
-            [status]="getStatusType(entry.status)"
-            [label]="getStatusLabel(entry.status)"
-          ></ui-status-indicator>
+      @for (entry of confirmedPlayers(); track entry.playerId) {
+      <div
+        class="flex items-center gap-4 px-4 min-h-16 py-2 justify-between border-b border-border-light last:border-b-0 hover:bg-hover-bg transition-colors cursor-pointer"
+        (click)="openPlayerStatsModal(entry)"
+      >
+        <div class="flex items-center gap-3 flex-1">
+          <ui-avatar
+            [src]="entry.playerAvatar"
+            [alt]="entry.playerName"
+            size="md"
+          />
+          <div class="flex flex-col">
+            <p class="text-base font-medium">{{ entry.playerName }}</p>
+            <ui-status-indicator
+              [status]="getStatusType(entry.status)"
+              [label]="getStatusLabel(entry.status)"
+            />
+          </div>
         </div>
+        <ui-icon name="pencil" class="w-5 h-5 text-text-tertiary" />
       </div>
-      <div>
-        <input
-          type="checkbox"
-          class="w-5 h-5 cursor-pointer"
-          [checked]="selectedPlayerIds().includes(entry.playerId)"
-        />
+      }
+    </ui-accordion>
+
+    <!-- Pending Players -->
+    <ui-accordion title="Pendientes" [count]="pendingPlayers().length">
+      @for (entry of pendingPlayers(); track entry.playerId) {
+      <div
+        class="flex items-center gap-4 px-4 min-h-16 py-2 justify-between border-b border-border-light last:border-b-0 hover:bg-hover-bg transition-colors cursor-pointer"
+        (click)="openPlayerStatsModal(entry)"
+      >
+        <div class="flex items-center gap-3 flex-1">
+          <ui-avatar
+            [src]="entry.playerAvatar"
+            [alt]="entry.playerName"
+            size="md"
+          />
+          <div class="flex flex-col">
+            <p class="text-base font-medium">{{ entry.playerName }}</p>
+            <ui-status-indicator
+              [status]="getStatusType(entry.status)"
+              [label]="getStatusLabel(entry.status)"
+            />
+          </div>
+        </div>
+        <ui-icon name="pencil" class="w-5 h-5 text-text-tertiary" />
+      </div>
+      }
+    </ui-accordion>
+  </div>
+</section>
+
+<!-- Fixed Footer -->
+<footer
+  class="fixed bottom-0 left-0 right-0 z-10 bg-surface-light/90 backdrop-blur-sm border-t border-border-light p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"
+>
+  <div class="flex flex-col gap-3">
+    <div class="flex justify-between items-center">
+      <span class="text-sm font-medium text-text-secondary">Seleccionados</span>
+      <span class="text-sm font-bold"
+        >{{ selectedCount() }} / {{ maxPlayers() }} convocados</span
+      >
+    </div>
+    <ui-button fullWidth (click)="saveCallup()">
+      Guardar Convocatoria
+    </ui-button>
+  </div>
+</footer>
+
+<!-- Player Stats Modal -->
+<ui-modal [(isOpen)]="playerStatsModalOpen" [title]="'Editar Estadísticas'">
+  <div modalBody>
+    @if (selectedPlayer()) {
+    <div class="flex flex-col items-center gap-4 pb-4">
+      <ui-avatar [src]="selectedPlayer()!.playerAvatar" size="xl" />
+      <div class="text-center">
+        <h4 class="text-xl font-bold">{{ selectedPlayer()!.playerName }}</h4>
+        <p class="text-sm text-text-secondary">
+          Dorsal #{{ selectedPlayer()!.playerNumber || '?' }} •
+          {{ getStatusLabel(selectedPlayer()!.status) }}
+        </p>
+      </div>
+    </div>
+    <div class="space-y-3">
+      <div
+        class="flex items-center justify-between p-3 rounded-xl border border-border-light bg-surface-secondary"
+      >
+        <span class="font-bold text-text-primary">Goles</span>
+        <ui-counter [(value)]="playerGoals" />
+      </div>
+      <div
+        class="flex items-center justify-between p-3 rounded-xl border border-border-light bg-surface-secondary"
+      >
+        <span class="font-bold text-text-primary">Asistencias</span>
+        <ui-counter [(value)]="playerAssists" />
+      </div>
+      <div
+        class="flex items-center justify-between p-3 rounded-xl border border-accent-amber/20 bg-accent-amber/5"
+      >
+        <div class="flex items-center gap-2">
+          <ui-icon name="star" class="w-5 h-5 text-accent-amber" />
+          <span class="font-bold">MVP del Partido</span>
+        </div>
+        <ui-toggle [(checked)]="playerIsMvp" label="MVP del partido" />
       </div>
     </div>
     }
   </div>
-
-  <!-- Footer Actions -->
-  <div
-    class="fixed bottom-0 left-0 right-0 backdrop-blur-md border-t border-border-light p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] flex flex-col gap-3"
-  >
-    <div class="flex justify-between items-center text-sm">
-      <span class="text-text-secondary">Seleccionados</span>
-      <span class="font-bold"
-        >{{ selectedCount() }} / {{ maxPlayers() }} convocados</span
-      >
-    </div>
-    <div class="flex gap-3">
-      <ui-button class="flex-1" (click)="sendReminder()">
-        Enviar Recordatorio
-      </ui-button>
-      <ui-button class="flex-1" (click)="updateList()" variant="outline">
-        Actualizar Lista
-      </ui-button>
-    </div>
+  <div modalFooter>
+    <ui-button fullWidth (click)="savePlayerStats()">
+      Guardar Cambios
+    </ui-button>
   </div>
-  <div
-    class="bottom-0 left-0 right-0 bg-transparent p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] flex flex-col gap-3"
-  ></div>
-</div>
+</ui-modal>
