@@ -62,7 +62,7 @@ import { DesktopMenuComponent } from './desktop-menu.component';
     </nav>
 
     <!-- Main Content with padding to compensate for fixed navbar -->
-    <main class="pt-20">
+    <main class="pt-20 m-auto max-w-1/2">
       <router-outlet></router-outlet>
     </main>
   `,

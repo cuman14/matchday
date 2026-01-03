@@ -1,4 +1,4 @@
-import { Component, input, ViewEncapsulation } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { ButtonDirective, ButtonSize, ButtonVariant } from './button.directive';
 
 @Component({
@@ -18,8 +18,6 @@ import { ButtonDirective, ButtonSize, ButtonVariant } from './button.directive';
       <ng-content />
     </button>
   `,
-  styleUrl: './button.component.css',
-  encapsulation: ViewEncapsulation.None,
 })
 export class ButtonComponent {
   variant = input<ButtonVariant>('primary');

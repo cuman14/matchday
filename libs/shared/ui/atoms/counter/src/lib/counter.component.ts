@@ -1,5 +1,5 @@
 import { Component, input, model, ViewEncapsulation } from '@angular/core';
-import { IconComponent } from '@matchday/ui/atoms/icon';
+import { IconComponent } from '../../../icon/src/index';
 
 /**
  * Counter component with increment/decrement buttons.
@@ -15,29 +15,30 @@ import { IconComponent } from '@matchday/ui/atoms/icon';
   standalone: true,
   imports: [IconComponent],
   template: `
-    <div class="ui-counter">
+    <div class="flex items-center gap-3">
       <button
         type="button"
-        class="ui-counter-btn ui-counter-btn--decrement"
+        class="flex items-center justify-center w-8 h-8 rounded-full border-none cursor-pointer transition-all duration-200 font-bold text-lg leading-none disabled:opacity-50 disabled:cursor-not-allowed shadow-sm bg-surface-light text-text-secondary hover:enabled:text-primary"
         [disabled]="disabled() || value() <= min()"
         (click)="decrement()"
         aria-label="Decrement"
       >
-        <ui-icon name="minus" class="w-4 h-4" />
+        <ui-icon name="minus" />
       </button>
-      <span class="ui-counter-value">{{ value() }}</span>
+      <span class="font-bold text-xl min-w-6 text-center tabular-nums">
+        {{ value() }}
+      </span>
       <button
         type="button"
-        class="ui-counter-btn ui-counter-btn--increment"
+        class="flex items-center justify-center w-8 h-8 rounded-full border-none cursor-pointer transition-all duration-200 font-bold text-lg leading-none disabled:opacity-50 disabled:cursor-not-allowed shadow-sm bg-primary text-white hover:enabled:brightness-90"
         [disabled]="disabled() || value() >= max()"
         (click)="increment()"
         aria-label="Increment"
       >
-        <ui-icon name="plus" class="w-4 h-4" />
+        <ui-icon name="plus" color="white" />
       </button>
     </div>
   `,
-  styleUrl: './counter.css',
   encapsulation: ViewEncapsulation.None,
 })
 export class CounterComponent {

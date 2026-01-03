@@ -1,6 +1,0 @@
-@layer components {
-  .ui-card {
-    @apply rounded-xl overflow-hidden bg-card-light shadow-sm block p-4;
-    @apply transition-colors duration-200;
-  }
-}

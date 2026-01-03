@@ -1,5 +1,5 @@
 import { Component, input, model, ViewEncapsulation } from '@angular/core';
-import { IconComponent } from '@matchday/ui/atoms/icon';
+import { IconComponent } from '../../../../atoms/icon/src/index';
 
 /**
  * Accordion component for expandable sections.
@@ -11,25 +11,31 @@ import { IconComponent } from '@matchday/ui/atoms/icon';
   imports: [IconComponent],
   template: `
     <details
-      class="ui-accordion"
+      class="group rounded-3xl bg-surface-light shadow-sm overflow-hidden"
       [open]="expanded()"
       (toggle)="onToggle($event)"
     >
-      <summary class="ui-accordion-header">
-        <h3 class="ui-accordion-title">
+      <summary
+        class="flex items-center justify-between p-4 border-b border-border-light cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden [&::marker]:hidden"
+      >
+        <h3
+          class="m-0 text-base font-bold leading-tight tracking-tight text-text-primary"
+        >
           {{ title() }}
           @if (count() !== undefined) {
-          <span class="ui-accordion-count">({{ count() }})</span>
+          <span class="font-normal text-text-tertiary">({{ count() }})</span>
           }
         </h3>
-        <ui-icon name="chevron-down" class="ui-accordion-icon w-5 h-5" />
+        <ui-icon
+          name="chevron-down"
+          class="text-text-tertiary transition-transform duration-200 group-open:rotate-180 w-5 h-5"
+        />
       </summary>
-      <div class="ui-accordion-content">
+      <div class="p-0">
         <ng-content />
       </div>
     </details>
   `,
-  styleUrl: './accordion.css',
   encapsulation: ViewEncapsulation.None,
 })
 export class AccordionComponent {

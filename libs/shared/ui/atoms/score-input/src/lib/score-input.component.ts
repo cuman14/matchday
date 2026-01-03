@@ -17,7 +17,7 @@ import { FormsModule } from '@angular/forms';
   template: `
     <input
       type="number"
-      class="ui-score-input"
+      class="w-16 h-16 text-center text-3xl font-bold font-display rounded-xl border-2 border-border-light bg-surface-secondary text-text-primary p-0 transition-all duration-200 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none placeholder:text-text-tertiary focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 disabled:opacity-50 disabled:cursor-not-allowed"
       [placeholder]="placeholder()"
       [min]="min()"
       [max]="max()"
@@ -26,7 +26,6 @@ import { FormsModule } from '@angular/forms';
       [attr.aria-label]="ariaLabel()"
     />
   `,
-  styleUrl: './score-input.css',
   encapsulation: ViewEncapsulation.None,
 })
 export class ScoreInputComponent {

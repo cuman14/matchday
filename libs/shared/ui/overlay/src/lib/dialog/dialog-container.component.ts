@@ -8,7 +8,7 @@ import {
   ViewContainerRef,
   ViewEncapsulation,
 } from '@angular/core';
-import { IconComponent } from '@matchday/ui/atoms/icon';
+import { IconComponent } from '../../../../atoms/icon/src/index';
 import { UI_DIALOG_REF } from './dialog-tokens';
 
 @Component({
@@ -18,17 +18,22 @@ import { UI_DIALOG_REF } from './dialog-tokens';
   template: `
     <dialog
       #dialog
-      class="ui-modal"
+      class="m-auto inset-0 p-0 border-none rounded-2xl bg-transparent max-w-sm w-[calc(100%-2rem)] max-h-[80vh] shadow-2xl overflow-visible backdrop:bg-black/50 backdrop:backdrop-blur-sm"
       (close)="onNativeClose()"
       (click)="onBackdropClick($event)"
     >
-      <div class="ui-modal-container" (click)="$event.stopPropagation()">
+      <div
+        class="flex flex-col max-h-[80vh] bg-surface-light rounded-2xl overflow-hidden"
+        (click)="$event.stopPropagation()"
+      >
         @if (title) {
-        <header class="ui-modal-header">
-          <h3 class="ui-modal-title">{{ title }}</h3>
+        <header
+          class="flex items-center justify-between p-4 border-b border-border-light bg-surface-secondary"
+        >
+          <h3 class="m-0 text-lg font-bold text-text-primary">{{ title }}</h3>
           <button
             type="button"
-            class="ui-modal-close"
+            class="flex items-center justify-center p-1 border-none bg-transparent text-text-tertiary cursor-pointer transition-colors duration-200 rounded hover:text-text-primary"
             (click)="close()"
             aria-label="Cerrar"
           >
@@ -36,13 +41,12 @@ import { UI_DIALOG_REF } from './dialog-tokens';
           </button>
         </header>
         }
-        <div class="ui-modal-body">
+        <div class="flex-1 overflow-y-auto p-4">
           <ng-container #content />
         </div>
       </div>
     </dialog>
   `,
-  styleUrl: '../../../../molecules/modal/src/lib/modal.css',
   encapsulation: ViewEncapsulation.None,
 })
 export class DialogContainerComponent implements AfterViewInit {

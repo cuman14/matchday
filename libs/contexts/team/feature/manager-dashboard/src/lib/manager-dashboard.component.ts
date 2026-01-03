@@ -26,7 +26,6 @@ import { ButtonComponent } from '@matchday/ui/atoms/button';
     RouterLink,
   ],
   templateUrl: './manager-dashboard.component.html',
-  styleUrl: './manager-dashboard.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ManagerDashboardComponent implements PageConfig {

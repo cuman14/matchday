@@ -1,5 +1,6 @@
 import { Component, input, output } from '@angular/core';
-import { AvatarComponent, CardComponent } from '@matchday/shared/ui';
+import { AvatarComponent } from '../../../../../atoms/avatar/src/index';
+import { CardComponent } from '../../../../../atoms/card/src/index';
 
 @Component({
   selector: 'ui-player-list-item',
@@ -7,26 +8,33 @@ import { AvatarComponent, CardComponent } from '@matchday/shared/ui';
   imports: [AvatarComponent, CardComponent],
   template: `
     <ui-card
-      class="ui-player-list-item"
-      [class.ui-player-list-item-clickable]="clickable()"
+      class="w-full transition-all duration-2000"
+      [class.cursor-pointer]="clickable()"
+      [class.hover:shadow-md]="clickable()"
+      [class.active:scale-95]="clickable()"
       (click)="handleClick()"
       (keydown.enter)="handleClick()"
       [attr.tabindex]="clickable() ? 0 : null"
       [attr.role]="clickable() ? 'button' : null"
     >
-      <div class="ui-player-list-item-content">
-        <div class="ui-player-list-item-info">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
           <ui-avatar [src]="avatarSrc()" [alt]="name()" size="md" />
-          <div class="ui-player-list-item-text">
-            <p class="ui-player-list-item-name">{{ name() }}</p>
-            <p class="ui-player-list-item-subtitle">{{ subtitle() }}</p>
+          <div class="flex flex-col justify-center">
+            <p
+              class="text-base font-semibold text-text-primary line-clamp-1 m-0"
+            >
+              {{ name() }}
+            </p>
+            <p class="text-sm font-normal text-text-secondary line-clamp-2 m-0">
+              {{ subtitle() }}
+            </p>
           </div>
         </div>
         <ng-content />
       </div>
     </ui-card>
   `,
-  styleUrl: './player-list-item.css',
 })
 export class PlayerListItemComponent {
   avatarSrc = input<string>('');

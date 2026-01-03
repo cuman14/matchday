@@ -12,7 +12,6 @@ export type BadgeVariant =
   standalone: true,
   imports: [],
   template: '<ng-content />',
-  styleUrl: './badge.css',
   host: {
     '[class]': 'badgeClasses()',
   },
@@ -22,8 +21,28 @@ export class BadgeComponent {
   overlap = input<boolean>(false);
 
   badgeClasses = computed(() => {
-    const classes = ['ui-badge', `ui-badge-${this.variant()}`];
-    if (this.overlap()) classes.push('ui-badge-overlap');
+    const variantMap: Record<BadgeVariant, string> = {
+      neutral: 'bg-bg-light-alt-1 text-text-light-secondary',
+      primary: 'bg-primary text-text-dark-primary',
+      success: 'bg-confirmed text-white',
+      warning: 'bg-pending text-white',
+      error: 'bg-rejected text-white',
+    };
+
+    const classes = [
+      'flex',
+      'items-center',
+      'justify-center',
+      'rounded-full',
+      'text-xs',
+      'font-medium',
+      'h-8',
+      'w-8',
+      variantMap[this.variant()],
+    ];
+
+    if (this.overlap()) classes.push('ring-2 ring-surface-light');
+
     return classes.join(' ');
   });
 }

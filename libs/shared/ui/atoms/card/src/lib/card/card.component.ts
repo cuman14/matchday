@@ -5,9 +5,9 @@ import { Component } from '@angular/core';
   standalone: true,
   imports: [],
   template: '<ng-content />',
-  styleUrl: './card.css',
   host: {
-    class: 'ui-card',
+    class:
+      'block p-4 rounded-3xl overflow-hidden bg-card-light shadow-sm transition-colors duration-200',
   },
 })
 export class CardComponent {}

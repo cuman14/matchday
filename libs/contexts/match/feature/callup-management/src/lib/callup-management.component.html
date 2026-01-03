@@ -7,176 +7,32 @@
 />
 
 <!-- Quick Actions -->
-<section class="px-4 pt-4">
-  <h2 class="text-lg font-bold leading-tight tracking-tight pb-3">
-    Acciones Rápidas
-  </h2>
-  <div class="flex items-center gap-3">
-    <ui-button [variant]="'outline'" class="flex-1" (click)="sendReminder()">
-      <ui-icon name="send" class="w-4 h-4 mr-2" />
-      Recordar
-    </ui-button>
-    <ui-button [variant]="'outline'" class="flex-1" (click)="refreshData()">
-      <ui-icon name="refresh" class="w-4 h-4 mr-2" />
-      Refrescar
-    </ui-button>
-  </div>
-</section>
+<ui-match-quick-actions (reminder)="sendReminder()" (refresh)="refreshData()" />
 
 <!-- Match Results -->
-<section class="px-4 pt-6">
-  <h2 class="text-lg font-bold leading-tight tracking-tight pb-3">
-    Resultados del Partido
-  </h2>
-  <ui-card class="p-5">
-    <!-- Score Inputs -->
-    <div class="flex items-center justify-center gap-6 py-2">
-      <div class="flex flex-col items-center gap-2">
-        <span
-          class="text-xs font-bold text-text-secondary uppercase tracking-wider"
-          >Nosotros</span
-        >
-        <ui-score-input
-          [(value)]="homeScore"
-          ariaLabel="Goles del equipo local"
-        />
-      </div>
-      <span class="text-2xl font-bold text-text-tertiary">:</span>
-      <div class="flex flex-col items-center gap-2">
-        <span
-          class="text-xs font-bold text-text-secondary uppercase tracking-wider"
-          >Rival</span
-        >
-        <ui-score-input
-          [(value)]="awayScore"
-          ariaLabel="Goles del equipo visitante"
-        />
-      </div>
-    </div>
-
-    <!-- Stats Grid -->
-    <div class="grid grid-cols-2 gap-3 mt-4">
-      <ui-stat-button
-        title="Goleadores"
-        icon="ball-football"
-        iconColor="primary"
-        [avatars]="scorerAvatars()"
-        [summary]="scorerSummary()"
-        (buttonClick)="openScorerModal()"
-      />
-      <ui-stat-button
-        title="Asistentes"
-        icon="star"
-        iconColor="text-secondary"
-        [avatars]="assistAvatars()"
-        [summary]="assistSummary()"
-        (buttonClick)="openAssistModal()"
-      />
-      <ui-stat-button
-        title="Tarjetas"
-        icon="cards"
-        iconColor="text-secondary"
-        [avatars]="cardAvatars()"
-        [summary]="cardSummary()"
-        (buttonClick)="openCardModal()"
-      />
-      <ui-stat-button
-        title="MVP"
-        icon="trophy"
-        iconColor="accent-amber"
-        [avatars]="mvpAvatars()"
-        [summary]="mvpName()"
-        (click)="openMvpModal()"
-      />
-    </div>
-
-    <ui-button [fullWidth]="true" class="mt-4" (click)="saveResults()">
-      Guardar Resultados
-    </ui-button>
-  </ui-card>
-</section>
+<ui-match-results
+  [(homeScore)]="homeScore"
+  [(awayScore)]="awayScore"
+  [scorerAvatars]="scorerAvatars()"
+  [scorerSummary]="scorerSummary()"
+  [assistAvatars]="assistAvatars()"
+  [assistSummary]="assistSummary()"
+  [cardAvatars]="cardAvatars()"
+  [cardSummary]="cardSummary()"
+  [mvpAvatars]="mvpAvatars()"
+  [mvpName]="mvpName()"
+  (openScorer)="openScorerModal()"
+  (openAssist)="openAssistModal()"
+  (openCard)="openCardModal()"
+  (openMvp)="openMvpModal()"
+  (save)="saveResults()"
+/>
 
 <!-- Callup List -->
-<section class="px-4 pt-6">
-  <h2 class="text-lg font-bold leading-tight tracking-tight pb-2">
-    Jugadores Convocados
-  </h2>
-  <div class="py-3">
-    <ui-search-input [(value)]="searchQuery" placeholder="Buscar jugador..." />
-  </div>
-
-  <div class="flex flex-col gap-2 pb-32">
-    <!-- Confirmed Players -->
-    <ui-accordion
-      title="Confirmados"
-      [count]="confirmedPlayers().length"
-      [(expanded)]="confirmedExpanded"
-    >
-      @for (entry of confirmedPlayers(); track entry.playerId) {
-      <div
-        class="flex items-center gap-4 px-4 min-h-16 py-2 justify-between border-b border-border-light last:border-b-0 hover:bg-hover-bg transition-colors cursor-pointer"
-        (click)="openPlayerStatsModal(entry)"
-      >
-        <div class="flex items-center gap-3 flex-1">
-          <ui-avatar
-            [src]="entry.playerAvatar"
-            [alt]="entry.playerName"
-            size="md"
-          />
-          <div class="flex flex-col">
-            <p class="text-base font-medium">{{ entry.playerName }}</p>
-            <ui-status-indicator
-              [status]="getStatusType(entry.status)"
-              [label]="getStatusLabel(entry.status)"
-            />
-          </div>
-        </div>
-        <ui-icon name="pencil" class="w-5 h-5 text-text-tertiary" />
-      </div>
-      }
-    </ui-accordion>
-
-    <!-- Pending Players -->
-    <ui-accordion title="Pendientes" [count]="pendingPlayers().length">
-      @for (entry of pendingPlayers(); track entry.playerId) {
-      <div
-        class="flex items-center gap-4 px-4 min-h-16 py-2 justify-between border-b border-border-light last:border-b-0 hover:bg-hover-bg transition-colors cursor-pointer"
-        (click)="openPlayerStatsModal(entry)"
-      >
-        <div class="flex items-center gap-3 flex-1">
-          <ui-avatar
-            [src]="entry.playerAvatar"
-            [alt]="entry.playerName"
-            size="md"
-          />
-          <div class="flex flex-col">
-            <p class="text-base font-medium">{{ entry.playerName }}</p>
-            <ui-status-indicator
-              [status]="getStatusType(entry.status)"
-              [label]="getStatusLabel(entry.status)"
-            />
-          </div>
-        </div>
-        <ui-icon name="pencil" class="w-5 h-5 text-text-tertiary" />
-      </div>
-      }
-    </ui-accordion>
-  </div>
-</section>
-
-<!-- Fixed Footer -->
-<footer
-  class="fixed bottom-0 left-0 right-0 p-4 border-t border-border-light bg-surface-primary z-50 transition-all duration-300"
->
-  <div class="flex flex-col gap-3">
-    <div class="flex justify-between items-center">
-      <span class="text-sm font-medium text-text-secondary">Seleccionados</span>
-      <span class="text-sm font-bold"
-        >{{ selectedCount() }} / {{ maxPlayers() }} convocados</span
-      >
-    </div>
-    <ui-button [fullWidth]="true" (click)="saveCallup()">
-      Guardar Convocatoria
-    </ui-button>
-  </div>
-</footer>
+<ui-callup-list
+  [(searchQuery)]="searchQuery"
+  [confirmedPlayers]="confirmedPlayers()"
+  [pendingPlayers]="pendingPlayers()"
+  [(confirmedExpanded)]="confirmedExpanded"
+  (editPlayer)="openPlayerStatsModal($event)"
+/>

@@ -8,7 +8,7 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { IconComponent } from '@matchday/ui/atoms/icon';
+import { IconComponent } from '../../../../atoms/icon/src/index';
 
 /**
  * Modal component using native dialog element.
@@ -20,34 +20,40 @@ import { IconComponent } from '@matchday/ui/atoms/icon';
   template: `
     <dialog
       #dialogRef
-      class="ui-modal"
+      class="m-auto inset-0 p-0 border-none rounded-2xl bg-transparent max-w-sm w-[calc(100%-2rem)] max-h-[80vh] shadow-2xl overflow-visible backdrop:bg-black/50 backdrop:backdrop-blur-sm"
       (close)="onDialogClose()"
       (click)="onBackdropClick($event)"
     >
-      <div class="ui-modal-container" (click)="$event.stopPropagation()">
-        <header class="ui-modal-header">
-          <h3 class="ui-modal-title">{{ title() }}</h3>
+      <div
+        class="flex flex-col max-h-[80vh] bg-surface-light rounded-2xl overflow-hidden"
+        (click)="$event.stopPropagation()"
+      >
+        <header
+          class="flex items-center justify-between p-4 border-b border-border-light bg-surface-secondary"
+        >
+          <h3 class="m-0 text-lg font-bold text-text-primary">
+            {{ title() }}
+          </h3>
           <button
             type="button"
-            class="ui-modal-close"
+            class="flex items-center justify-center p-1 border-none bg-transparent text-text-tertiary cursor-pointer transition-colors duration-200 rounded hover:text-text-primary"
             (click)="close()"
             aria-label="Cerrar"
           >
             <ui-icon name="x" class="w-5 h-5" />
           </button>
         </header>
-        <div class="ui-modal-body">
+        <div class="flex-1 overflow-y-auto p-4">
           <ng-content select="[modalBody]" />
         </div>
         @if (hasFooter()) {
-        <footer class="ui-modal-footer">
+        <footer class="p-4 border-t border-border-light">
           <ng-content select="[modalFooter]" />
         </footer>
         }
       </div>
     </dialog>
   `,
-  styleUrl: './modal.css',
   encapsulation: ViewEncapsulation.None,
 })
 export class ModalComponent {

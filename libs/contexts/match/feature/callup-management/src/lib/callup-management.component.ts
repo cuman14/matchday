@@ -30,6 +30,9 @@ import {
   PlayerStatsDialogResult,
 } from './dialogs/player-stats-dialog.component';
 import { ScorerDialogComponent } from './dialogs/scorer-dialog.component';
+import { QuickActionsComponent } from './components/quick-actions.component';
+import { MatchResultsComponent } from './components/match-results.component';
+import { CallupListComponent } from './components/callup-list.component';
 
 interface MatchInfo {
   rival: string;
@@ -44,18 +47,14 @@ interface MatchInfo {
   imports: [
     CommonModule,
     MatchInfoHeaderComponent,
-    AvatarComponent,
-    CardComponent,
-    IconComponent,
-    ScoreInputComponent,
-    SearchInputComponent,
-    StatusIndicatorComponent,
-    ButtonComponent,
-    AccordionComponent,
-    StatButtonComponent,
+    QuickActionsComponent,
+    MatchResultsComponent,
+    CallupListComponent,
   ],
   templateUrl: './callup-management.component.html',
-  styleUrl: './callup-management.component.css',
+  host: {
+    class: 'flex flex-col gap-6',
+  },
 })
 export class CallupManagementComponent implements PageConfig, OnInit {
   private route = inject(ActivatedRoute);
@@ -232,32 +231,6 @@ export class CallupManagementComponent implements PageConfig, OnInit {
     );
     this.assists.set(new Map([['2', 1]]));
     this.mvpPlayerId.set('1');
-  }
-
-  getStatusType(status: CallupStatus): 'success' | 'warning' | 'error' {
-    switch (status) {
-      case CallupStatus.CONFIRMED:
-        return 'success';
-      case CallupStatus.PENDING:
-        return 'warning';
-      case CallupStatus.REJECTED:
-        return 'error';
-      default:
-        return 'warning';
-    }
-  }
-
-  getStatusLabel(status: CallupStatus): string {
-    switch (status) {
-      case CallupStatus.CONFIRMED:
-        return 'Confirmado';
-      case CallupStatus.PENDING:
-        return 'Pendiente';
-      case CallupStatus.REJECTED:
-        return 'Rechazado';
-      default:
-        return 'Pendiente';
-    }
   }
 
   // Actions

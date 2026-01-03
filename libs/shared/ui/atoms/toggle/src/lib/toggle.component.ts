@@ -13,21 +13,29 @@ import { Component, input, model, ViewEncapsulation } from '@angular/core';
   selector: 'ui-toggle',
   standalone: true,
   template: `
-    <label class="ui-toggle" [class.ui-toggle--disabled]="disabled()">
+    <label
+      class="relative inline-flex items-center cursor-pointer select-none"
+      [class.opacity-50]="disabled()"
+      [class.pointer-events-none]="disabled()"
+    >
       <input
         type="checkbox"
-        class="ui-toggle-input"
+        class="sr-only peer"
         [checked]="checked()"
         [disabled]="disabled()"
         (change)="onToggle($event)"
         [attr.aria-label]="label()"
       />
-      <span class="ui-toggle-track">
-        <span class="ui-toggle-thumb"></span>
-      </span>
+      <!-- Track -->
+      <span
+        class="w-11 h-6 bg-border-light rounded-full transition-colors duration-200 peer-focus:ring-2 peer-focus:ring-primary peer-focus:ring-offset-2 peer-checked:bg-accent-amber"
+      ></span>
+      <!-- Thumb -->
+      <span
+        class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full border border-border-light shadow-sm transition-transform duration-200 peer-checked:translate-x-5"
+      ></span>
     </label>
   `,
-  styleUrl: './toggle.css',
   encapsulation: ViewEncapsulation.None,
 })
 export class ToggleComponent {
