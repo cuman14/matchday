@@ -12,11 +12,11 @@
     Acciones Rápidas
   </h2>
   <div class="flex items-center gap-3">
-    <ui-button variant="outline" class="flex-1" (click)="sendReminder()">
+    <ui-button [variant]="'outline'" class="flex-1" (click)="sendReminder()">
       <ui-icon name="send" class="w-4 h-4 mr-2" />
       Recordar
     </ui-button>
-    <ui-button variant="outline" class="flex-1" (click)="refreshData()">
+    <ui-button [variant]="'outline'" class="flex-1" (click)="refreshData()">
       <ui-icon name="refresh" class="w-4 h-4 mr-2" />
       Refrescar
     </ui-button>
@@ -86,11 +86,11 @@
         iconColor="accent-amber"
         [avatars]="mvpAvatars()"
         [summary]="mvpName()"
-        (buttonClick)="openMvpModal()"
+        (click)="openMvpModal()"
       />
     </div>
 
-    <ui-button fullWidth class="mt-4" (click)="saveResults()">
+    <ui-button [fullWidth]="true" class="mt-4" (click)="saveResults()">
       Guardar Resultados
     </ui-button>
   </ui-card>
@@ -166,7 +166,7 @@
 
 <!-- Fixed Footer -->
 <footer
-  class="fixed bottom-0 left-0 right-0 z-10 bg-surface-light/90 backdrop-blur-sm border-t border-border-light p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"
+  class="fixed bottom-0 left-0 right-0 p-4 border-t border-border-light bg-surface-primary z-50 transition-all duration-300"
 >
   <div class="flex flex-col gap-3">
     <div class="flex justify-between items-center">
@@ -175,54 +175,8 @@
         >{{ selectedCount() }} / {{ maxPlayers() }} convocados</span
       >
     </div>
-    <ui-button fullWidth (click)="saveCallup()">
+    <ui-button [fullWidth]="true" (click)="saveCallup()">
       Guardar Convocatoria
     </ui-button>
   </div>
 </footer>
-
-<!-- Player Stats Modal -->
-<ui-modal [(isOpen)]="playerStatsModalOpen" [title]="'Editar Estadísticas'">
-  <div modalBody>
-    @if (selectedPlayer()) {
-    <div class="flex flex-col items-center gap-4 pb-4">
-      <ui-avatar [src]="selectedPlayer()!.playerAvatar" size="xl" />
-      <div class="text-center">
-        <h4 class="text-xl font-bold">{{ selectedPlayer()!.playerName }}</h4>
-        <p class="text-sm text-text-secondary">
-          Dorsal #{{ selectedPlayer()!.playerNumber || '?' }} •
-          {{ getStatusLabel(selectedPlayer()!.status) }}
-        </p>
-      </div>
-    </div>
-    <div class="space-y-3">
-      <div
-        class="flex items-center justify-between p-3 rounded-xl border border-border-light bg-surface-secondary"
-      >
-        <span class="font-bold text-text-primary">Goles</span>
-        <ui-counter [(value)]="playerGoals" />
-      </div>
-      <div
-        class="flex items-center justify-between p-3 rounded-xl border border-border-light bg-surface-secondary"
-      >
-        <span class="font-bold text-text-primary">Asistencias</span>
-        <ui-counter [(value)]="playerAssists" />
-      </div>
-      <div
-        class="flex items-center justify-between p-3 rounded-xl border border-accent-amber/20 bg-accent-amber/5"
-      >
-        <div class="flex items-center gap-2">
-          <ui-icon name="star" class="w-5 h-5 text-accent-amber" />
-          <span class="font-bold">MVP del Partido</span>
-        </div>
-        <ui-toggle [(checked)]="playerIsMvp" label="MVP del partido" />
-      </div>
-    </div>
-    }
-  </div>
-  <div modalFooter>
-    <ui-button fullWidth (click)="savePlayerStats()">
-      Guardar Cambios
-    </ui-button>
-  </div>
-</ui-modal>

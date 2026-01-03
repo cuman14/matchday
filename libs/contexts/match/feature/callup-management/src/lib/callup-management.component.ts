@@ -8,21 +8,28 @@ import {
   createCallupEntry,
 } from '@matchday/match/domain';
 import { MatchInfoHeaderComponent } from '@matchday/match/ui';
+import { UiDialogService } from '@matchday/shared/ui/overlay';
 import { AvatarComponent } from '@matchday/ui/atoms/avatar';
 import { ButtonComponent } from '@matchday/ui/atoms/button';
 import { CardComponent } from '@matchday/ui/atoms/card';
-import { CounterComponent } from '@matchday/ui/atoms/counter';
 import { IconComponent } from '@matchday/ui/atoms/icon';
 import { ScoreInputComponent } from '@matchday/ui/atoms/score-input';
 import { SearchInputComponent } from '@matchday/ui/atoms/search-input';
 import { StatusIndicatorComponent } from '@matchday/ui/atoms/status-indicator';
-import { ToggleComponent } from '@matchday/ui/atoms/toggle';
 import { AccordionComponent } from '@matchday/ui/molecules/accordion';
-import { ModalComponent } from '@matchday/ui/molecules/modal';
 import {
   StatButtonAvatar,
   StatButtonComponent,
 } from '@matchday/ui/molecules/stat-button';
+import { AssistDialogComponent } from './dialogs/assist-dialog.component';
+import { CardDialogComponent } from './dialogs/card-dialog.component';
+import { MvpDialogComponent } from './dialogs/mvp-dialog.component';
+import {
+  PlayerStatsDialogComponent,
+  PlayerStatsDialogData,
+  PlayerStatsDialogResult,
+} from './dialogs/player-stats-dialog.component';
+import { ScorerDialogComponent } from './dialogs/scorer-dialog.component';
 
 interface MatchInfo {
   rival: string;
@@ -36,29 +43,23 @@ interface MatchInfo {
   standalone: true,
   imports: [
     CommonModule,
-    // Match UI
     MatchInfoHeaderComponent,
-    // Atoms
     AvatarComponent,
     CardComponent,
-    CounterComponent,
     IconComponent,
     ScoreInputComponent,
     SearchInputComponent,
     StatusIndicatorComponent,
-    ToggleComponent,
-    // Molecules
-    AccordionComponent,
-    ModalComponent,
-    StatButtonComponent,
-    // Other
     ButtonComponent,
+    AccordionComponent,
+    StatButtonComponent,
   ],
   templateUrl: './callup-management.component.html',
   styleUrl: './callup-management.component.css',
 })
 export class CallupManagementComponent implements PageConfig, OnInit {
   private route = inject(ActivatedRoute);
+  private dialogService = inject(UiDialogService);
 
   pageTitle = 'Gestión de Encuentro';
   pageShowHeader = true;
@@ -90,13 +91,6 @@ export class CallupManagementComponent implements PageConfig, OnInit {
 
   // Accordion states
   confirmedExpanded = signal<boolean>(true);
-
-  // Modal states
-  playerStatsModalOpen = signal<boolean>(false);
-  selectedPlayer = signal<CallupEntry | null>(null);
-  playerGoals = signal<number>(0);
-  playerAssists = signal<number>(0);
-  playerIsMvp = signal<boolean>(false);
 
   // Computed values
   filteredEntries = computed(() => {
@@ -292,58 +286,97 @@ export class CallupManagementComponent implements PageConfig, OnInit {
 
   // Modal actions
   openScorerModal(): void {
-    console.log('Opening scorer modal');
+    const dialogRef = this.dialogService.open(ScorerDialogComponent, {
+      title: 'Goleadores',
+      data: {
+        players: this.confirmedPlayers(),
+        initialScorers: this.scorers(),
+      },
+    });
+
+    dialogRef.closed.subscribe((result) => {
+      if (result) this.scorers.set(result);
+    });
   }
 
   openAssistModal(): void {
-    console.log('Opening assist modal');
+    const dialogRef = this.dialogService.open(AssistDialogComponent, {
+      title: 'Asistencias',
+      data: {
+        players: this.confirmedPlayers(),
+        initialAssists: this.assists(),
+      },
+    });
+
+    dialogRef.closed.subscribe((result) => {
+      if (result) this.assists.set(result);
+    });
   }
 
   openCardModal(): void {
-    console.log('Opening card modal');
+    const dialogRef = this.dialogService.open(CardDialogComponent, {
+      title: 'Tarjetas',
+      data: {
+        players: this.confirmedPlayers(),
+        initialCards: this.cards(),
+      },
+    });
+
+    dialogRef.closed.subscribe((result) => {
+      if (result) this.cards.set(result);
+    });
   }
 
   openMvpModal(): void {
-    console.log('Opening MVP modal');
+    const dialogRef = this.dialogService.open(MvpDialogComponent, {
+      title: 'MVP del Partido',
+      data: {
+        players: this.confirmedPlayers(),
+        initialMvpId: this.mvpPlayerId(),
+      },
+    });
+
+    dialogRef.closed.subscribe((result) => {
+      if (result !== undefined) this.mvpPlayerId.set(result);
+    });
   }
 
   openPlayerStatsModal(player: CallupEntry): void {
-    this.selectedPlayer.set(player);
-    this.playerGoals.set(this.scorers().get(player.playerId) || 0);
-    this.playerAssists.set(this.assists().get(player.playerId) || 0);
-    this.playerIsMvp.set(this.mvpPlayerId() === player.playerId);
-    this.playerStatsModalOpen.set(true);
-  }
+    const data: PlayerStatsDialogData = {
+      player,
+      initialGoals: this.scorers().get(player.playerId) || 0,
+      initialAssists: this.assists().get(player.playerId) || 0,
+      isMvp: this.mvpPlayerId() === player.playerId,
+    };
 
-  savePlayerStats(): void {
-    const player = this.selectedPlayer();
-    if (!player) return;
+    const dialogRef = this.dialogService.open(PlayerStatsDialogComponent, {
+      title: 'Editar Estadísticas',
+      data,
+    });
 
-    // Update scorers
-    const newScorers = new Map(this.scorers());
-    if (this.playerGoals() > 0) {
-      newScorers.set(player.playerId, this.playerGoals());
-    } else {
-      newScorers.delete(player.playerId);
-    }
-    this.scorers.set(newScorers);
+    dialogRef.closed.subscribe(
+      (result: PlayerStatsDialogResult | undefined) => {
+        if (!result) return;
 
-    // Update assists
-    const newAssists = new Map(this.assists());
-    if (this.playerAssists() > 0) {
-      newAssists.set(player.playerId, this.playerAssists());
-    } else {
-      newAssists.delete(player.playerId);
-    }
-    this.assists.set(newAssists);
+        // Update scorers
+        const newScorers = new Map(this.scorers());
+        if (result.goals > 0) newScorers.set(player.playerId, result.goals);
+        else newScorers.delete(player.playerId);
+        this.scorers.set(newScorers);
 
-    // Update MVP
-    if (this.playerIsMvp()) {
-      this.mvpPlayerId.set(player.playerId);
-    } else if (this.mvpPlayerId() === player.playerId) {
-      this.mvpPlayerId.set(null);
-    }
+        // Update assists
+        const newAssists = new Map(this.assists());
+        if (result.assists > 0) newAssists.set(player.playerId, result.assists);
+        else newAssists.delete(player.playerId);
+        this.assists.set(newAssists);
 
-    this.playerStatsModalOpen.set(false);
+        // Update MVP
+        if (result.isMvp) {
+          this.mvpPlayerId.set(player.playerId);
+        } else if (this.mvpPlayerId() === player.playerId) {
+          this.mvpPlayerId.set(null);
+        }
+      }
+    );
   }
 }
