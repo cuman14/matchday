@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { CardComponent } from '../../../../../atoms/card/src/index';
 
 export type StatCardValueColor =

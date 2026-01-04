@@ -4,10 +4,6 @@ const config: CapacitorConfig = {
   appId: 'io.matchday.dev.app',
   appName: 'MatchDay',
   webDir: '../../dist/apps/matchday-mobile',
-  server: {
-    url: 'http://192.168.1.76:4300',
-    cleartext: true,
-  },
   plugins: {
     StatusBar: {
       style: 'dark',
@@ -15,5 +11,12 @@ const config: CapacitorConfig = {
     },
   },
 };
+
+if (process.env['CAP_LIVE'] === 'true') {
+  config.server = {
+    url: 'http://192.168.1.76:4300',
+    cleartext: true,
+  };
+}
 
 export default config;

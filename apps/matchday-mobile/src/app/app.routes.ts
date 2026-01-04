@@ -20,7 +20,7 @@ export const appRoutes: Route[] = [
     path: '',
     loadComponent: () =>
       import('@matchday/core/layout').then((m) => m.MobileShellComponent),
-    canActivate: [welcomeGuard],
+
     children: [
       {
         path: 'home',

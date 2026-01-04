@@ -9,18 +9,7 @@ import {
 } from '@matchday/match/domain';
 import { MatchInfoHeaderComponent } from '@matchday/match/ui';
 import { UiDialogService } from '@matchday/shared/ui/overlay';
-import { AvatarComponent } from '@matchday/ui/atoms/avatar';
-import { ButtonComponent } from '@matchday/ui/atoms/button';
-import { CardComponent } from '@matchday/ui/atoms/card';
-import { IconComponent } from '@matchday/ui/atoms/icon';
-import { ScoreInputComponent } from '@matchday/ui/atoms/score-input';
-import { SearchInputComponent } from '@matchday/ui/atoms/search-input';
-import { StatusIndicatorComponent } from '@matchday/ui/atoms/status-indicator';
-import { AccordionComponent } from '@matchday/ui/molecules/accordion';
-import {
-  StatButtonAvatar,
-  StatButtonComponent,
-} from '@matchday/ui/molecules/stat-button';
+import { StatButtonAvatar } from '@matchday/ui/molecules/stat-button';
 import { AssistDialogComponent } from './dialogs/assist-dialog.component';
 import { CardDialogComponent } from './dialogs/card-dialog.component';
 import { MvpDialogComponent } from './dialogs/mvp-dialog.component';
