@@ -5,19 +5,19 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import {
   IonApp,
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonButtons,
   IonBackButton,
+  IonButtons,
   IonContent,
+  IonHeader,
+  IonLabel,
   IonTabBar,
   IonTabButton,
-  IonLabel,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/angular/standalone';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { IconComponent } from '@matchday/shared/ui';
 import { NavigationService } from '../../application/services/navigation.service';
 import { isPageConfig } from '../../infrastructure/adapters/page-config.interface';
@@ -57,8 +57,8 @@ import { isPageConfig } from '../../infrastructure/adapters/page-config.interfac
         display: block;
         height: 100%;
       }
-      /* Critical iOS Safe Area fix - relies on Ionic runtime classes */
-      app-mobile-shell ion-header.header-ios ion-toolbar:first-of-type {
+      /* Critical Safe Area fix - applies to both iOS and Android */
+      app-mobile-shell ion-header ion-toolbar:first-of-type {
         padding-top: var(--ion-safe-area-top, env(safe-area-inset-top));
       }
     `,
