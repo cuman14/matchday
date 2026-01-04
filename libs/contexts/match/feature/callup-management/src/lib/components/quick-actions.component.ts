@@ -12,11 +12,11 @@ import { IconComponent } from '@matchday/ui/atoms/icon';
         Acciones Rápidas
       </h2>
       <div class="flex items-center gap-3">
-        <ui-button [variant]="'outline'" (click)="reminder.emit()">
+        <ui-button [variant]="'secondary'" (click)="reminder.emit()">
           <ui-icon name="send" />
           Recordar
         </ui-button>
-        <ui-button [variant]="'outline'" (click)="refresh.emit()">
+        <ui-button [variant]="'secondary'" (click)="refresh.emit()">
           <ui-icon name="refresh" />
           Refrescar
         </ui-button>

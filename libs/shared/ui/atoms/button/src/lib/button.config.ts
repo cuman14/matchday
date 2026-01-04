@@ -24,7 +24,7 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     'bg-primary-vibrant text-white hover:bg-primary-alt focus:ring-primary-vibrant',
   secondary:
-    'bg-surface-light dark:bg-surface-dark text-text-light-primary dark:text-text-dark-primary border-2 border-border-light dark:border-border-dark hover:bg-bg-light dark:hover:bg-bg-dark focus:ring-border-light',
+    'bg-surface-light text-text-light-primary hover:bg-gray-50 shadow-sm focus:ring-border-light',
   outline:
     'bg-transparent text-primary-vibrant border-2 border-primary-vibrant hover:bg-primary-vibrant hover:text-white focus:ring-primary-vibrant',
   ghost:

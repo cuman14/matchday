@@ -5,13 +5,13 @@ import {
   model,
   output,
 } from '@angular/core';
+import { ButtonComponent } from '@matchday/ui/atoms/button';
 import { CardComponent } from '@matchday/ui/atoms/card';
 import { ScoreInputComponent } from '@matchday/ui/atoms/score-input';
 import {
-  StatButtonComponent,
   StatButtonAvatar,
+  StatButtonComponent,
 } from '@matchday/ui/molecules/stat-button';
-import { ButtonComponent } from '@matchday/ui/atoms/button';
 
 @Component({
   selector: 'ui-match-results',
@@ -27,7 +27,7 @@ import { ButtonComponent } from '@matchday/ui/atoms/button';
       <h2 class="text-lg font-bold leading-tight tracking-tight pb-3">
         Resultados del Partido
       </h2>
-      <ui-card class="p-5">
+      <ui-card>
         <!-- Score Inputs -->
         <div class="flex items-center justify-center gap-6 py-2">
           <div class="flex flex-col items-center gap-2">
@@ -41,7 +41,7 @@ import { ButtonComponent } from '@matchday/ui/atoms/button';
               ariaLabel="Goles del equipo local"
             />
           </div>
-          <span class="text-2xl font-bold text-text-tertiary">:</span>
+          <span class="text-2xl font-bold text-text-tertiary">vs</span>
           <div class="flex flex-col items-center gap-2">
             <span
               class="text-xs font-bold text-text-secondary uppercase tracking-wider"
@@ -56,7 +56,7 @@ import { ButtonComponent } from '@matchday/ui/atoms/button';
         </div>
 
         <!-- Stats Grid -->
-        <div class="grid grid-cols-2 gap-3 mt-4">
+        <div class="grid grid-cols-2 gap-3 my-4">
           <ui-stat-button
             title="Goleadores"
             icon="ball-football"
@@ -91,7 +91,7 @@ import { ButtonComponent } from '@matchday/ui/atoms/button';
           />
         </div>
 
-        <ui-button [fullWidth]="true" class="mt-4" (click)="save.emit()">
+        <ui-button [fullWidth]="true" (click)="save.emit()">
           Guardar Resultados
         </ui-button>
       </ui-card>
