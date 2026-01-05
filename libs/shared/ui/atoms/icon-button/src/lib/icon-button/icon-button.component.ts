@@ -1,5 +1,5 @@
-import { IconComponent } from './../../../../icon/src/lib/icon/icon.component';
 import { Component, computed, input, output } from '@angular/core';
+import { IconComponent } from './../../../../icon/src/lib/icon/icon.component';
 
 export type IconButtonVariant = 'ghost' | 'filled';
 export type IconButtonSize = 'sm' | 'md' | 'lg';
@@ -19,7 +19,6 @@ export type IconButtonSize = 'sm' | 'md' | 'lg';
       <ui-icon [name]="icon()" [size]="iconSize()" [color]="iconColor()" />
     </button>
   `,
-  styleUrl: './icon-button.css',
 })
 export class IconButtonComponent {
   icon = input.required<string>();
@@ -31,12 +30,37 @@ export class IconButtonComponent {
   clicked = output<MouseEvent>();
 
   buttonClasses = computed(() => {
+    const variantMap: Record<IconButtonVariant, string> = {
+      ghost:
+        'bg-transparent text-text-primary hover:bg-surface-light active:bg-gray-200',
+      filled: 'bg-primary text-white hover:bg-primary/90 active:bg-primary/80',
+    };
+
+    const sizeMap: Record<IconButtonSize, string> = {
+      sm: 'w-8 h-8',
+      md: 'w-10 h-10',
+      lg: 'w-12 h-12',
+    };
+
     const classes = [
-      'ui-icon-button',
-      `ui-icon-button-${this.variant()}`,
-      `ui-icon-button-${this.size()}`,
+      'inline-flex',
+      'items-center',
+      'justify-center',
+      'rounded-full',
+      'transition-all',
+      'duration-200',
+      'focus:outline-none',
+      'focus-visible:ring-2',
+      'focus-visible:ring-primary',
+      'focus-visible:ring-offset-2',
+      variantMap[this.variant()],
+      sizeMap[this.size()],
     ];
-    if (this.disabled()) classes.push('ui-icon-button-disabled');
+
+    if (this.disabled()) {
+      classes.push('opacity-50', 'cursor-not-allowed', 'pointer-events-none');
+    }
+
     return classes.join(' ');
   });
 

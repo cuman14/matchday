@@ -1,7 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, Type } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { OverlayComponent, OverlayService } from '@matchday/shared/ui/overlay';
 import { WelcomeComponent } from './welcome';
+
+type WelcomeComponentType = Type<WelcomeComponent>;
 
 @Component({
   selector: 'app-root',
@@ -12,6 +14,7 @@ import { WelcomeComponent } from './welcome';
 })
 export class AppComponent implements OnInit {
   title = 'matchday-mobile';
+  welcomeContent: WelcomeComponentType | null = null;
 
   private overlayService = inject(OverlayService);
 
@@ -20,6 +23,7 @@ export class AppComponent implements OnInit {
     const welcomeShown = localStorage.getItem('welcomeShown');
 
     if (!welcomeShown) {
+      this.welcomeContent = WelcomeComponent;
       this.overlayService.show({
         closeOnBackdropClick: false,
         showCloseButton: false,

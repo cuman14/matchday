@@ -1,4 +1,3 @@
-import { ButtonComponent } from './../../../../../../shared/ui/atoms/button/src/lib/button.component';
 import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -8,13 +7,9 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { PageConfig } from '@matchday/core/layout';
-import {
-  FabComponent,
-  IconComponent,
-  PlayerListItemComponent,
-  StatCardComponent,
-} from '@matchday/shared/ui';
+import { IconComponent, PlayerListItemComponent } from '@matchday/shared/ui';
 import { Position, TeamPlayer } from '@matchday/team/domain';
+import { ButtonComponent } from '@matchday/ui/atoms/button';
 
 interface PlayerViewModel {
   id: string;
@@ -28,13 +23,11 @@ interface PlayerViewModel {
   standalone: true,
   imports: [
     CommonModule,
-    StatCardComponent,
     PlayerListItemComponent,
     ButtonComponent,
     IconComponent,
   ],
   templateUrl: './team-roster.component.html',
-  styleUrl: './team-roster.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TeamRosterComponent implements PageConfig {

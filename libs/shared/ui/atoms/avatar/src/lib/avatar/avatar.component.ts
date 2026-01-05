@@ -29,7 +29,6 @@ export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
       }
     </div>
   `,
-  styleUrl: './avatar.css',
 })
 export class AvatarComponent {
   src = input<string>('');
@@ -40,9 +39,26 @@ export class AvatarComponent {
   imageError = signal(false);
 
   containerClasses = computed(() => {
-    const classes = ['ui-avatar', `ui-avatar-${this.size()}`];
-    if (this.bordered()) classes.push('ui-avatar-bordered');
-    if (!this.src() || this.imageError()) classes.push('ui-avatar-fallback');
+    const sizeMap: Record<AvatarSize, string> = {
+      xs: 'w-6 h-6',
+      sm: 'w-8 h-8',
+      md: 'w-12 h-12',
+      lg: 'w-16 h-16',
+      xl: 'w-20 h-20',
+    };
+
+    const classes = [
+      'rounded-full',
+      'overflow-hidden',
+      'flex',
+      'items-center',
+      'justify-center',
+      sizeMap[this.size()],
+    ];
+
+    if (this.bordered()) classes.push('ring-2 ring-surface-light');
+    if (!this.src() || this.imageError()) classes.push('bg-surface-light');
+
     return classes.join(' ');
   });
 

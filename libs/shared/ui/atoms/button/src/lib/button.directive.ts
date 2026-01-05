@@ -68,23 +68,23 @@ export class ButtonDirective implements OnInit {
       newClasses.push('group');
     }
 
+    const allNewClasses = newClasses
+      .filter((cls) => cls)
+      .flatMap((cls) => cls.split(/\s+/));
+
     this._removeDynamicClasses();
-    this._addDynamicClasses(newClasses);
-    this.previousClasses = newClasses;
+    this._addDynamicClasses(allNewClasses);
+    this.previousClasses = allNewClasses;
   }
 
   private _removeDynamicClasses() {
-    this.previousClasses
-      .filter((cls) => cls)
-      .forEach((cls) => {
-        this.renderer.removeClass(this.elementRef.nativeElement, cls);
-      });
+    this.previousClasses.forEach((cls) => {
+      this.renderer.removeClass(this.elementRef.nativeElement, cls);
+    });
   }
   private _addDynamicClasses(newClasses: string[]) {
-    newClasses
-      .filter((cls) => cls)
-      .forEach((cls) => {
-        this.renderer.addClass(this.elementRef.nativeElement, cls);
-      });
+    newClasses.forEach((cls) => {
+      this.renderer.addClass(this.elementRef.nativeElement, cls);
+    });
   }
 }

@@ -5,9 +5,9 @@ import { Component } from '@angular/core';
   standalone: true,
   imports: [],
   template: '<ng-content />',
-  styleUrl: './avatar-group.css',
   host: {
-    class: 'ui-avatar-group',
+    class:
+      'flex items-center -space-x-2 [&>ui-avatar]:ring-2 [&>ui-avatar]:ring-surface-light [&>ui-avatar]:rounded-full',
   },
 })
 export class AvatarGroupComponent {}

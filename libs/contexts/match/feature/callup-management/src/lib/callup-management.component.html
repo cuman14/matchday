@@ -1,94 +1,38 @@
-<div class="flex flex-col gap-4 pb-44">
-  <!-- Match Info Card -->
-  <ui-card class="overflow-hidden">
-    <div class="flex flex-col">
-      <div class="w-full aspect-video overflow-hidden">
-        <img
-          src="/assets/images/backgrounds/football-field.svg"
-          alt="Campo de fútbol"
-          class="w-full h-full object-cover"
-        />
-      </div>
-      <div class="p-4">
-        <p class="text-sm font-semibold text-primary m-0 mb-2">
-          Próximo Partido
-        </p>
-        <h2 class="text-xl font-bold m-0 mb-4">Vs. Titanes FC</h2>
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center gap-2 text-sm text-text-secondary">
-            <ui-icon name="calendar" class="w-5 h-5" />
-            <span>Sábado, 25 de Mayo - 16:00h</span>
-          </div>
-          <div class="flex items-center gap-2 text-sm text-text-secondary">
-            <ui-icon name="map-pin" class="w-5 h-5" />
-            <span>Campo de Fútbol Municipal</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </ui-card>
+<!-- Match Info Header -->
+<match-info-header
+  [rival]="matchInfo().rival"
+  [date]="matchInfo().date"
+  [time]="matchInfo().time"
+  [location]="matchInfo().location"
+/>
 
-  <!-- Search Input -->
-  <div class="flex flex-col gap-3">
-    <h3 class="text-lg font-bold m-0">Selecciona tu Plantilla</h3>
-    <ui-search-input
-      [(value)]="searchQuery"
-      placeholder="Buscar jugador..."
-    ></ui-search-input>
-  </div>
+<!-- Quick Actions -->
+<ui-match-quick-actions (reminder)="sendReminder()" (refresh)="refreshData()" />
 
-  <!-- Players List -->
-  <div class="flex flex-col bg-surface-light rounded-lg overflow-hidden">
-    @for (entry of filteredEntries(); track entry.playerId) {
-    <div
-      class="flex items-center justify-between p-4 border-b border-border-light cursor-pointer transition-colors hover:bg-hover-bg last:border-b-0"
-      (click)="togglePlayerSelection(entry.playerId)"
-    >
-      <div class="flex items-center gap-4 flex-1">
-        <ui-avatar
-          [src]="entry.playerAvatar"
-          [alt]="entry.playerName"
-          size="md"
-        ></ui-avatar>
-        <div class="flex flex-col gap-1">
-          <p class="text-base font-medium m-0">{{ entry.playerName }}</p>
-          <ui-status-indicator
-            [status]="getStatusType(entry.status)"
-            [label]="getStatusLabel(entry.status)"
-          ></ui-status-indicator>
-        </div>
-      </div>
-      <div>
-        <input
-          type="checkbox"
-          class="w-5 h-5 cursor-pointer"
-          [checked]="selectedPlayerIds().includes(entry.playerId)"
-        />
-      </div>
-    </div>
-    }
-  </div>
+<!-- Match Results -->
+<ui-match-results
+  [(homeScore)]="homeScore"
+  [(awayScore)]="awayScore"
+  [scorerAvatars]="scorerAvatars()"
+  [scorerSummary]="scorerSummary()"
+  [assistAvatars]="assistAvatars()"
+  [assistSummary]="assistSummary()"
+  [cardAvatars]="cardAvatars()"
+  [cardSummary]="cardSummary()"
+  [mvpAvatars]="mvpAvatars()"
+  [mvpName]="mvpName()"
+  (openScorer)="openScorerModal()"
+  (openAssist)="openAssistModal()"
+  (openCard)="openCardModal()"
+  (openMvp)="openMvpModal()"
+  (save)="saveResults()"
+/>
 
-  <!-- Footer Actions -->
-  <div
-    class="fixed bottom-0 left-0 right-0 backdrop-blur-md border-t border-border-light p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] flex flex-col gap-3"
-  >
-    <div class="flex justify-between items-center text-sm">
-      <span class="text-text-secondary">Seleccionados</span>
-      <span class="font-bold"
-        >{{ selectedCount() }} / {{ maxPlayers() }} convocados</span
-      >
-    </div>
-    <div class="flex gap-3">
-      <ui-button class="flex-1" (click)="sendReminder()">
-        Enviar Recordatorio
-      </ui-button>
-      <ui-button class="flex-1" (click)="updateList()" variant="outline">
-        Actualizar Lista
-      </ui-button>
-    </div>
-  </div>
-  <div
-    class="bottom-0 left-0 right-0 bg-transparent p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] flex flex-col gap-3"
-  ></div>
-</div>
+<!-- Callup List -->
+<ui-callup-list
+  [(searchQuery)]="searchQuery"
+  [confirmedPlayers]="confirmedPlayers()"
+  [pendingPlayers]="pendingPlayers()"
+  [(confirmedExpanded)]="confirmedExpanded"
+  (editPlayer)="openPlayerStatsModal($event)"
+/>

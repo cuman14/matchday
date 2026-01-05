@@ -16,12 +16,11 @@ import { Component, computed, input } from '@angular/core';
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
-      class="ui-icon"
+      class="inline-block select-none"
     >
       <use [attr.href]="iconHref()" />
     </svg>
   `,
-  styleUrl: './icon.css',
 })
 export class IconComponent {
   name = input.required<string>();

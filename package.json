@@ -12,6 +12,8 @@
     "test": "nx run-many --target=test --all",
     "lint": "nx run-many --target=lint --all",
     "cap:sync": "cd apps/matchday-mobile && npx cap sync",
+    "cap:sync:live": "cd apps/matchday-mobile && CAP_LIVE=true npx cap sync",
+    "mobile:static": "npm run build:mobile && npm run cap:sync",
     "cap:ios": "cd apps/matchday-mobile && npx cap open ios",
     "cap:android": "cd apps/matchday-mobile && npx cap open android",
     "android:emulator": "cd apps/matchday-mobile && emulator -avd Medium_Phone_API_36.1",

@@ -1,5 +1,0 @@
-@layer components {
-  .ui-icon {
-    @apply inline-block select-none;
-  }
-}

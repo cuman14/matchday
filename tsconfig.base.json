@@ -15,29 +15,81 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@matchday/core": ["libs/core/src/index.ts"],
-      "@matchday/core/layout": ["libs/core/layout/src/index.ts"],
-      "@matchday/ui": ["libs/shared/ui/src/index.ts"],
-      "@matchday/shared/ui/*": ["libs/shared/ui/*/src/index.ts"],
-      "@matchday/*/domain": ["libs/contexts/*/domain/src/index.ts"],
-      "@matchday/*/application": ["libs/contexts/*/application/src/index.ts"],
-      "@matchday/*/infrastructure": [
-        "libs/contexts/*/infrastructure/src/index.ts"
+      "@matchday/core": ["./libs/core/src/index.ts"],
+      "@matchday/core/layout": ["./libs/core/layout/src/index.ts"],
+      "@matchday/shared/ui": ["./libs/shared/ui/src/index.ts"],
+      "@matchday/shared/ui/overlay": ["./libs/shared/ui/overlay/src/index.ts"],
+      "@matchday/ui/atoms/icon": ["./libs/shared/ui/atoms/icon/src/index.ts"],
+      "@matchday/ui/atoms/avatar": [
+        "./libs/shared/ui/atoms/avatar/src/index.ts"
       ],
-      "@matchday/contexts/*/ui": ["libs/contexts/*/ui/src/index.ts"],
-      "@matchday/shared/ui": ["libs/shared/ui/src/index.ts"],
-      "@matchday/team/feature": ["libs/contexts/team/feature/index.ts"],
-      "@matchday/team/domain": ["libs/contexts/team/domain/src/index.ts"],
-      "@matchday/match/feature": ["libs/contexts/match/feature/index.ts"],
-      "@matchday/match/domain": ["libs/contexts/match/domain/src/index.ts"],
+      "@matchday/ui/atoms/badge": ["./libs/shared/ui/atoms/badge/src/index.ts"],
+      "@matchday/ui/atoms/button": [
+        "./libs/shared/ui/atoms/button/src/index.ts"
+      ],
+      "@matchday/ui/atoms/card": ["./libs/shared/ui/atoms/card/src/index.ts"],
+      "@matchday/ui/atoms/counter": [
+        "./libs/shared/ui/atoms/counter/src/index.ts"
+      ],
+      "@matchday/ui/atoms/progress": [
+        "./libs/shared/ui/atoms/progress/src/index.ts"
+      ],
+      "@matchday/ui/atoms/score-input": [
+        "./libs/shared/ui/atoms/score-input/src/index.ts"
+      ],
+      "@matchday/ui/atoms/search-input": [
+        "./libs/shared/ui/atoms/search-input/src/index.ts"
+      ],
+      "@matchday/ui/atoms/section-title": [
+        "./libs/shared/ui/atoms/section-title/src/index.ts"
+      ],
+      "@matchday/ui/atoms/status-indicator": [
+        "./libs/shared/ui/atoms/status-indicator/src/index.ts"
+      ],
+      "@matchday/ui/atoms/toggle": [
+        "./libs/shared/ui/atoms/toggle/src/index.ts"
+      ],
+      "@matchday/ui/atoms/icon-button": [
+        "./libs/shared/ui/atoms/icon-button/src/index.ts"
+      ],
+      "@matchday/ui/molecules/accordion": [
+        "./libs/shared/ui/molecules/accordion/src/index.ts"
+      ],
+      "@matchday/ui/molecules/avatar-group": [
+        "./libs/shared/ui/molecules/avatar-group/src/index.ts"
+      ],
+      "@matchday/ui/molecules/modal": [
+        "./libs/shared/ui/molecules/modal/src/index.ts"
+      ],
+      "@matchday/ui/molecules/stat-button": [
+        "./libs/shared/ui/molecules/stat-button/src/index.ts"
+      ],
+      "@matchday/ui/molecules/stat-card": [
+        "./libs/shared/ui/molecules/stat-card/src/index.ts"
+      ],
+      "@matchday/ui/molecules/player-list-item": [
+        "./libs/shared/ui/molecules/player-list-item/src/index.ts"
+      ],
+      "@matchday/ui/molecules/fab": [
+        "./libs/shared/ui/molecules/fab/src/index.ts"
+      ],
+      "@matchday/match/domain": ["./libs/contexts/match/domain/src/index.ts"],
       "@matchday/match/application": [
-        "libs/contexts/match/application/src/index.ts"
+        "./libs/contexts/match/application/src/index.ts"
       ],
       "@matchday/match/infrastructure": [
-        "libs/contexts/match/infrastructure/src/index.ts"
+        "./libs/contexts/match/infrastructure/src/index.ts"
       ],
-      "@matchday/*/feature": ["libs/contexts/*/feature/index.ts"],
-      "@matchday/ui/atoms/*": ["libs/shared/ui/atoms/*/src/index.ts"]
+      "@matchday/match/ui": ["./libs/contexts/match/ui/src/index.ts"],
+      "@matchday/match/feature": ["./libs/contexts/match/feature/index.ts"],
+      "@matchday/team/domain": ["./libs/contexts/team/domain/src/index.ts"],
+      "@matchday/team/feature": ["./libs/contexts/team/feature/index.ts"],
+      "@matchday/team/application": [
+        "./libs/contexts/team/application/src/index.ts"
+      ],
+      "@matchday/team/infrastructure": [
+        "./libs/contexts/team/infrastructure/src/index.ts"
+      ]
     }
   },
   "exclude": ["node_modules", "tmp"]

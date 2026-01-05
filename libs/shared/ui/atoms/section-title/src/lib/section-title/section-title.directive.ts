@@ -4,7 +4,8 @@ import { Directive } from '@angular/core';
   selector: '[libSectionTitle]',
   standalone: true,
   host: {
-    class: 'lib-section-title',
+    class:
+      'block text-sm font-bold uppercase tracking-wider text-text-tertiary px-4 mb-3',
   },
 })
 export class SectionTitleDirective {}
