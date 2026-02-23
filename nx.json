@@ -25,30 +25,12 @@
       "inputs": ["default", "^production", "{workspaceRoot}/jest.preset.js"],
       "cache": true
     },
-    "cap:sync": {
-      "inputs": ["default", "^production"],
-      "cache": true
-    },
-    "cap:ios": {
-      "inputs": ["default", "^production"],
-      "cache": true
-    },
-    "cap:android": {
-      "inputs": ["default", "^production"],
-      "cache": true
-    },
-    "android:emulator": {
-      "inputs": ["default", "^production"],
-      "cache": true
-    },
-    "android:list": {
-      "inputs": ["default", "^production"],
-      "cache": true
-    },
-    "android:install": {
-      "inputs": ["default", "^production"],
-      "cache": true
-    },
+    "cap:sync": { "inputs": ["default", "^production"], "cache": true },
+    "cap:ios": { "inputs": ["default", "^production"], "cache": true },
+    "cap:android": { "inputs": ["default", "^production"], "cache": true },
+    "android:emulator": { "inputs": ["default", "^production"], "cache": true },
+    "android:list": { "inputs": ["default", "^production"], "cache": true },
+    "android:install": { "inputs": ["default", "^production"], "cache": true },
     "lint": {
       "inputs": [
         "default",
@@ -58,10 +40,7 @@
       ],
       "cache": true
     },
-    "e2e": {
-      "inputs": ["default", "^production"],
-      "cache": true
-    },
+    "e2e": { "inputs": ["default", "^production"], "cache": true },
     "@angular-devkit/build-angular:application": {
       "cache": true,
       "dependsOn": ["^build"],
@@ -79,34 +58,16 @@
     "@nx/jest:jest": {
       "cache": true,
       "inputs": ["default", "^production", "{workspaceRoot}/jest.preset.js"],
-      "options": {
-        "passWithNoTests": true
-      },
-      "configurations": {
-        "ci": {
-          "ci": true,
-          "codeCoverage": true
-        }
-      }
+      "options": { "passWithNoTests": true },
+      "configurations": { "ci": { "ci": true, "codeCoverage": true } }
     }
   },
   "plugins": [
-    {
-      "plugin": "@nx/angular/plugin",
-      "options": {
-        "enableTypeCheck": true
-      }
-    },
-    {
-      "plugin": "@nx/vite/plugin",
-      "include": ["e2e/**/*"]
-    },
+    { "plugin": "@nx/angular/plugin", "options": { "enableTypeCheck": true } },
+    { "plugin": "@nx/vite/plugin", "include": ["e2e/**/*"] },
     {
       "plugin": "@nx/vitest",
-      "options": {
-        "testTargetName": "e2e-local",
-        "ciTargetName": "e2e-ci"
-      },
+      "options": { "testTargetName": "e2e-local", "ciTargetName": "e2e-ci" },
       "include": ["e2e/**/*"]
     }
   ],
@@ -117,13 +78,8 @@
       "style": "scss",
       "unitTestRunner": "jest"
     },
-    "@nx/angular:library": {
-      "linter": "eslint",
-      "unitTestRunner": "jest"
-    },
-    "@nx/angular:component": {
-      "style": "scss"
-    }
+    "@nx/angular:library": { "linter": "eslint", "unitTestRunner": "jest" },
+    "@nx/angular:component": { "style": "scss" }
   },
-  "nxCloudId": "6924ba8f9ac8597b6becacd7"
+  "nxCloudId": "699cb759595440abfdafdfc7"
 }
