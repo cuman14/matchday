@@ -2,8 +2,10 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "../../../../../dist/out-tsc",
-    "module": "commonjs",
-    "types": ["vitest/globals", "vitest/importMeta", "vite/client", "node"]
+    "module": "preserve",
+    "types": ["vitest/globals", "vitest/importMeta", "vite/client", "node"],
+    "moduleResolution": "bundler",
+    "isolatedModules": true
   },
   "include": [
     "vite.config.ts",
