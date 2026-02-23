@@ -2,18 +2,12 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
-    "module": "commonjs",
+    "module": "preserve",
     "target": "es2016",
-    "types": [
-      "node",
-      "vitest/globals",
-      "vitest"
-    ],
-    "moduleResolution": "node10"
+    "types": ["node", "vitest/globals", "vitest"],
+    "moduleResolution": "bundler"
   },
-  "files": [
-    "src/test-setup.ts"
-  ],
+  "files": ["src/test-setup.ts"],
   "include": [
     "jest.config.ts",
     "src/**/*.test.ts",
